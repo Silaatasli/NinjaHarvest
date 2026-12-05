@@ -354,6 +354,7 @@ GameObject:
   - component: {fileID: 1395084856}
   - component: {fileID: 1395084855}
   - component: {fileID: 1395084857}
+  - component: {fileID: 1395084858}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -515,6 +516,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6eca0ee1f9111e42967248132aa6734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+--- !u!114 &1395084858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1395084851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa91d913172fa864c92b47900ac97c29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  attackAction: {fileID: 1120369429361536294, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  damage: 10
+  range: 0.6
+  radius: 0.5
+  cooldown: 0.35
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

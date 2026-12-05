@@ -17,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
 
     public event Action RollStarted;
     public bool IsRolling => rollTimer > 0f;
+    public Vector2 Facing => facing;
 
     private Rigidbody2D body;
     private Vector2 moveInput;
