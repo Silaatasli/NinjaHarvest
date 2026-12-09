@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerMovement))]
@@ -36,7 +37,7 @@ public class PlayerAttack : MonoBehaviour
     {
         cooldownTimer -= Time.deltaTime;
 
-        if (attackAction.action.WasPressedThisFrame() && cooldownTimer <= 0f && !movement.IsRolling)
+        if (attackAction.action.WasPressedThisFrame() && cooldownTimer <= 0f && !movement.IsRolling && !IsPointerOverUI())
         {
             Attack();
         }
@@ -57,6 +58,11 @@ public class PlayerAttack : MonoBehaviour
                 target.TakeDamage(damage);
             }
         }
+    }
+
+    private bool IsPointerOverUI()
+    {
+        return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
     }
 
     private void OnDrawGizmosSelected()
