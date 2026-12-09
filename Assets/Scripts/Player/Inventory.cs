@@ -75,4 +75,28 @@ public class Inventory : MonoBehaviour
 
         Changed?.Invoke();
     }
+
+    public void Swap(int from, int to)
+    {
+        if (from == to)
+        {
+            return;
+        }
+
+        InventorySlot source = slots[from];
+        InventorySlot target = slots[to];
+
+        if (!source.IsEmpty && source.item == target.item)
+        {
+            target.count += source.count;
+            source.item = null;
+            source.count = 0;
+        }
+        else
+        {
+            (slots[from], slots[to]) = (slots[to], slots[from]);
+        }
+
+        Changed?.Invoke();
+    }
 }
