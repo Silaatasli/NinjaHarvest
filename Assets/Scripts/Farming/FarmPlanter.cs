@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,6 +14,9 @@ public class FarmPlanter : MonoBehaviour
     [SerializeField] private GameManager gameManager;
     [SerializeField] private Vector2 feetOffset = new Vector2(0f, -0.3f);
     [SerializeField] private Transform cursor;
+    [SerializeField] private float harvestDuration = 0.8f;
+
+    public event Action<ItemData> Harvested;
 
     private PlayerMovement movement;
     private Inventory inventory;
@@ -47,6 +51,11 @@ public class FarmPlanter : MonoBehaviour
 
     private void Interact(Vector3Int cell)
     {
+        if (movement.IsLocked)
+        {
+            return;
+        }
+
         if (gameManager.State != GameManager.GameState.Day)
         {
             return;
@@ -78,6 +87,8 @@ public class FarmPlanter : MonoBehaviour
 
         crops.Remove(cell);
         Destroy(crop.gameObject);
+        movement.LockMovement(harvestDuration);
+        Harvested?.Invoke(crop.Data.Produce);
     }
 
     private void TryPlant(Vector3Int cell, SeedItem seed)

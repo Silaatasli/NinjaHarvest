@@ -4,6 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(PlayerMovement))]
 [RequireComponent(typeof(PlayerAttack))]
+[RequireComponent(typeof(FarmPlanter))]
 public class PlayerAnimator : MonoBehaviour
 {
     private static readonly int MoveX = Animator.StringToHash("MoveX");
@@ -11,11 +12,13 @@ public class PlayerAnimator : MonoBehaviour
     private static readonly int Speed = Animator.StringToHash("Speed");
     private static readonly int Roll = Animator.StringToHash("Roll");
     private static readonly int Attack = Animator.StringToHash("Attack");
+    private static readonly int Harvest = Animator.StringToHash("Harvest");
 
     private Animator animator;
     private Rigidbody2D body;
     private PlayerMovement movement;
     private PlayerAttack attack;
+    private FarmPlanter farmPlanter;
 
     private void Awake()
     {
@@ -23,18 +26,26 @@ public class PlayerAnimator : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         movement = GetComponent<PlayerMovement>();
         attack = GetComponent<PlayerAttack>();
+        farmPlanter = GetComponent<FarmPlanter>();
     }
 
     private void OnEnable()
     {
         movement.RollStarted += HandleRollStarted;
         attack.AttackStarted += HandleAttackStarted;
+        farmPlanter.Harvested += HandleHarvested;
     }
 
     private void OnDisable()
     {
         movement.RollStarted -= HandleRollStarted;
         attack.AttackStarted -= HandleAttackStarted;
+        farmPlanter.Harvested -= HandleHarvested;
+    }
+
+    private void HandleHarvested(ItemData item)
+    {
+        animator.SetTrigger(Harvest);
     }
 
     private void HandleRollStarted()

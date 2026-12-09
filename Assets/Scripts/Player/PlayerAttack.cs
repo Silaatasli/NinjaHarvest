@@ -37,7 +37,7 @@ public class PlayerAttack : MonoBehaviour
     {
         cooldownTimer -= Time.deltaTime;
 
-        if (attackAction.action.WasPressedThisFrame() && cooldownTimer <= 0f && !movement.IsRolling && !IsPointerOverUI())
+        if (attackAction.action.WasPressedThisFrame() && cooldownTimer <= 0f && !movement.IsRolling && !movement.IsLocked && !IsPointerOverUI())
         {
             Attack();
         }

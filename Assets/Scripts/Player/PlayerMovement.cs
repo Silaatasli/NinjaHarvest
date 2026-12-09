@@ -26,6 +26,9 @@ public class PlayerMovement : MonoBehaviour
     private float rollTimer;
     private float cooldownTimer;
     private float bufferTimer;
+    private float lockTimer;
+
+    public bool IsLocked => lockTimer > 0f;
 
     private void Awake()
     {
@@ -44,8 +47,20 @@ public class PlayerMovement : MonoBehaviour
         rollAction.action.Disable();
     }
 
+    public void LockMovement(float duration)
+    {
+        lockTimer = duration;
+    }
+
     private void Update()
     {
+        lockTimer -= Time.deltaTime;
+        if (IsLocked)
+        {
+            moveInput = Vector2.zero;
+            return;
+        }
+
         moveInput = moveAction.action.ReadValue<Vector2>();
         if (moveInput.sqrMagnitude > 0.01f)
         {
