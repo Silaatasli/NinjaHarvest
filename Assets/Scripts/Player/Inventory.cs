@@ -1,0 +1,78 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Inventory : MonoBehaviour
+{
+    public const int SlotCount = 8;
+
+    [SerializeField] private InventorySlot[] slots = new InventorySlot[SlotCount];
+
+    public event Action Changed;
+    public event Action<int> SelectionChanged;
+
+    public int SelectedIndex { get; private set; }
+    public InventorySlot SelectedSlot => slots[SelectedIndex];
+
+    public InventorySlot GetSlot(int index)
+    {
+        return slots[index];
+    }
+
+    private void Update()
+    {
+        for (int i = 0; i < SlotCount; i++)
+        {
+            if (Keyboard.current[Key.Digit1 + i].wasPressedThisFrame)
+            {
+                Select(i);
+            }
+        }
+    }
+
+    public void Select(int index)
+    {
+        SelectedIndex = index;
+        SelectionChanged?.Invoke(index);
+    }
+
+    public bool Add(ItemData item, int amount)
+    {
+        foreach (InventorySlot slot in slots)
+        {
+            if (slot.item == item && slot.count < item.MaxStack)
+            {
+                slot.count += amount;
+                Changed?.Invoke();
+                return true;
+            }
+        }
+
+        foreach (InventorySlot slot in slots)
+        {
+            if (slot.IsEmpty)
+            {
+                slot.item = item;
+                slot.count = amount;
+                Changed?.Invoke();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void RemoveFromSelected(int amount)
+    {
+        InventorySlot slot = SelectedSlot;
+        slot.count -= amount;
+
+        if (slot.count <= 0)
+        {
+            slot.item = null;
+            slot.count = 0;
+        }
+
+        Changed?.Invoke();
+    }
+}

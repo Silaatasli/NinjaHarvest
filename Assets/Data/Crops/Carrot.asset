@@ -12,12 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdc190987c3c3d0489d6165775d2e620, type: 3}
   m_Name: Carrot
   m_EditorClassIdentifier: Assembly-CSharp::CropData
-  displayName: Carrot
-  seedIcon: {fileID: -2148532519659925277, guid: f57bd3efcdb4e3f4686cac036e3c2311, type: 3}
-  harvestIcon: {fileID: 1226281270, guid: c4ae3fb3db5da2046bb39ef257b51490, type: 3}
   growthStages:
   - {fileID: -5859083586626064994, guid: c8830c97b175bbb4683468bb6da4bfc2, type: 3}
   - {fileID: -2094157912208876536, guid: c8830c97b175bbb4683468bb6da4bfc2, type: 3}
   - {fileID: -830467699528618894, guid: c8830c97b175bbb4683468bb6da4bfc2, type: 3}
-  seedPrice: 8
-  sellPrice: 24
+  produce: {fileID: 11400000, guid: e3d9868d63f1447e9f0bf3d7ecf2c53c, type: 2}

@@ -12,13 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdc190987c3c3d0489d6165775d2e620, type: 3}
   m_Name: Pumpkin
   m_EditorClassIdentifier: Assembly-CSharp::CropData
-  displayName: Pumpkin
-  seedIcon: {fileID: -4787621849507200261, guid: cf24a9a11c2a7014c94b91ec96141a2e, type: 3}
-  harvestIcon: {fileID: -53718947, guid: c4ae3fb3db5da2046bb39ef257b51490, type: 3}
   growthStages:
   - {fileID: -3545189308076068758, guid: a1a8ddf7435e3864498916fa63badabc, type: 3}
   - {fileID: 4907745874458294902, guid: a1a8ddf7435e3864498916fa63badabc, type: 3}
   - {fileID: -7487728316265015285, guid: a1a8ddf7435e3864498916fa63badabc, type: 3}
   - {fileID: -621050590, guid: a1a8ddf7435e3864498916fa63badabc, type: 3}
-  seedPrice: 15
-  sellPrice: 50
+  produce: {fileID: 11400000, guid: 05815107d7e04422a71ba328bf0b95ae, type: 2}

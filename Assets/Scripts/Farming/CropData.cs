@@ -3,18 +3,10 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewCrop", menuName = "NinjaHarvest/Crop Data")]
 public class CropData : ScriptableObject
 {
-    [SerializeField] private string displayName;
-    [SerializeField] private Sprite seedIcon;
-    [SerializeField] private Sprite harvestIcon;
     [SerializeField] private Sprite[] growthStages;
-    [SerializeField] private int seedPrice = 5;
-    [SerializeField] private int sellPrice = 10;
+    [SerializeField] private ProduceItem produce;
 
-    public string DisplayName => displayName;
-    public Sprite SeedIcon => seedIcon;
-    public Sprite HarvestIcon => harvestIcon;
-    public int SeedPrice => seedPrice;
-    public int SellPrice => sellPrice;
+    public ProduceItem Produce => produce;
     public int DaysToGrow => growthStages.Length - 1;
 
     public Sprite GetStageSprite(int stage)

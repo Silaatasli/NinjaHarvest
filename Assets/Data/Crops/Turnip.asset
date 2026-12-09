@@ -12,11 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdc190987c3c3d0489d6165775d2e620, type: 3}
   m_Name: Turnip
   m_EditorClassIdentifier: Assembly-CSharp::CropData
-  displayName: Turnip
-  seedIcon: {fileID: 4889541600787264452, guid: b53ff3f3d44ebe5468e91d2e9318bf63, type: 3}
-  harvestIcon: {fileID: 996891372, guid: c4ae3fb3db5da2046bb39ef257b51490, type: 3}
   growthStages:
   - {fileID: -7982100037574052958, guid: 53bd4f782272b2f49b72af2c37d56695, type: 3}
   - {fileID: -8866396985925323434, guid: 53bd4f782272b2f49b72af2c37d56695, type: 3}
-  seedPrice: 4
-  sellPrice: 10
+  produce: {fileID: 11400000, guid: 7c8bf1ea38684dd2b09fe3df799b35ea, type: 2}

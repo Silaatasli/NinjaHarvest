@@ -4,22 +4,24 @@ using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
 [RequireComponent(typeof(PlayerMovement))]
+[RequireComponent(typeof(Inventory))]
 public class FarmPlanter : MonoBehaviour
 {
     [SerializeField] private InputActionReference interactAction;
     [SerializeField] private Tilemap farmland;
     [SerializeField] private CropPlant cropPrefab;
-    [SerializeField] private CropData selectedCrop;
     [SerializeField] private GameManager gameManager;
     [SerializeField] private Vector2 feetOffset = new Vector2(0f, -0.3f);
     [SerializeField] private Transform cursor;
 
     private PlayerMovement movement;
+    private Inventory inventory;
     private readonly Dictionary<Vector3Int, CropPlant> crops = new Dictionary<Vector3Int, CropPlant>();
 
     private void Awake()
     {
         movement = GetComponent<PlayerMovement>();
+        inventory = GetComponent<Inventory>();
     }
 
     private void OnEnable()
@@ -39,31 +41,57 @@ public class FarmPlanter : MonoBehaviour
 
         if (interactAction.action.WasPressedThisFrame())
         {
-            TryPlant(cell);
+            Interact(cell);
         }
     }
 
-    private void TryPlant(Vector3Int cell)
+    private void Interact(Vector3Int cell)
     {
         if (gameManager.State != GameManager.GameState.Day)
         {
             return;
         }
 
-        if (!farmland.HasTile(cell))
+        if (crops.TryGetValue(cell, out CropPlant crop))
+        {
+            TryHarvest(cell, crop);
+            return;
+        }
+
+        if (inventory.SelectedSlot.item is SeedItem seed)
+        {
+            TryPlant(cell, seed);
+        }
+    }
+
+    private void TryHarvest(Vector3Int cell, CropPlant crop)
+    {
+        if (!crop.IsRipe)
         {
             return;
         }
 
-        if (crops.ContainsKey(cell))
+        if (!inventory.Add(crop.Data.Produce, 1))
+        {
+            return;
+        }
+
+        crops.Remove(cell);
+        Destroy(crop.gameObject);
+    }
+
+    private void TryPlant(Vector3Int cell, SeedItem seed)
+    {
+        if (!farmland.HasTile(cell))
         {
             return;
         }
 
         Vector3 position = farmland.GetCellCenterWorld(cell);
         CropPlant crop = Instantiate(cropPrefab, position, Quaternion.identity);
-        crop.Init(selectedCrop, gameManager);
+        crop.Init(seed.Crop, gameManager);
         crops.Add(cell, crop);
+        inventory.RemoveFromSelected(1);
     }
 
     private Vector3Int GetTargetCell()
