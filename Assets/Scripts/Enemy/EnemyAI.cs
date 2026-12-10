@@ -6,15 +6,8 @@ public class EnemyAI : MonoBehaviour
     private enum State { Idle, Chase, Attack }
 
     [SerializeField] private Transform target;
-    [SerializeField] private float moveSpeed = 2f;
-    [SerializeField] private float detectRange = 5f;
-    [SerializeField] private float attackRange = 1.1f;
-    [SerializeField] private float attackDamage = 10f;
-    [SerializeField] private float attackCooldown = 1f;
-    [Header("Attack Feedback")]
-    [SerializeField] private GameObject attackEffect;
-    [SerializeField] private float lungeSpeed = 6f;
-    [SerializeField] private float lungeDuration = 0.08f;
+    [SerializeField] private MonsterData data;
+
     private Rigidbody2D body;
     private Health health;
     private IDamageable targetHealth;
@@ -22,11 +15,13 @@ public class EnemyAI : MonoBehaviour
     private float cooldownTimer;
     private float lungeTimer;
     private Vector2 lungeDirection;
+
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         health = GetComponent<Health>();
         targetHealth = target.GetComponent<IDamageable>();
+        health.Initialize(data.MaxHealth);
     }
 
     private void OnEnable()
@@ -48,31 +43,31 @@ public class EnemyAI : MonoBehaviour
         switch (state)
         {
             case State.Idle:
-                if (distance <= detectRange)
+                if (distance <= data.DetectRange)
                 {
                     state = State.Chase;
                 }
                 break;
 
             case State.Chase:
-                if (distance > detectRange)
+                if (distance > data.DetectRange)
                 {
                     state = State.Idle;
                 }
-                else if (distance <= attackRange)
+                else if (distance <= data.AttackRange)
                 {
                     state = State.Attack;
                 }
                 break;
 
             case State.Attack:
-                if (distance > attackRange)
+                if (distance > data.AttackRange)
                 {
                     state = State.Chase;
                 }
                 else if (cooldownTimer <= 0f)
                 {
-                   Attack();
+                    Attack();
                 }
                 break;
         }
@@ -82,31 +77,33 @@ public class EnemyAI : MonoBehaviour
     {
         if (lungeTimer > 0f)
         {
-            body.linearVelocity = lungeDirection * lungeSpeed;
+            body.linearVelocity = lungeDirection * data.LungeSpeed;
         }
         else if (state == State.Chase)
         {
             Vector2 direction = ((Vector2)target.position - body.position).normalized;
-            body.linearVelocity = direction * moveSpeed;
+            body.linearVelocity = direction * data.MoveSpeed;
         }
         else
         {
             body.linearVelocity = Vector2.zero;
         }
     }
-        private void Attack()
+
+    private void Attack()
     {
-        targetHealth.TakeDamage(attackDamage);
-        cooldownTimer = attackCooldown;
+        targetHealth.TakeDamage(data.AttackDamage);
+        cooldownTimer = data.AttackCooldown;
 
         lungeDirection = ((Vector2)target.position - body.position).normalized;
-        lungeTimer = lungeDuration;
+        lungeTimer = data.LungeDuration;
 
-        if (attackEffect != null)
+        if (data.AttackEffect != null)
         {
-            Instantiate(attackEffect, target.position, Quaternion.identity);
+            Instantiate(data.AttackEffect, target.position, Quaternion.identity);
         }
     }
+
     private void HandleDied()
     {
         body.linearVelocity = Vector2.zero;

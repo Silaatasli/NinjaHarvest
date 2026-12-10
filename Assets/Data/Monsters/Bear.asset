@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a35db25cc5416cf4bb3bf7e641102942, type: 3}
+  m_Name: Bear
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterData
+  maxHealth: 30
+  moveSpeed: 2
+  detectRange: 5
+  attackRange: 1.1
+  attackDamage: 10
+  attackCooldown: 1
+  attackEffect: {fileID: 3928844118660469468, guid: c2d590001abf7404a9c2ec34625a4e57, type: 3}
+  lungeSpeed: 6
+  lungeDuration: 0.08

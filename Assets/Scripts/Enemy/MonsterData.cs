@@ -1,0 +1,30 @@
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "NewMonster", menuName = "NinjaHarvest/Monster Data")]
+public class MonsterData : ScriptableObject
+{
+    [Header("Stats")]
+    [SerializeField] private float maxHealth = 30f;
+    [SerializeField] private float moveSpeed = 2f;
+
+    [Header("Senses")]
+    [SerializeField] private float detectRange = 5f;
+
+    [Header("Attack")]
+    [SerializeField] private float attackRange = 1.1f;
+    [SerializeField] private float attackDamage = 10f;
+    [SerializeField] private float attackCooldown = 1f;
+    [SerializeField] private GameObject attackEffect;
+    [SerializeField] private float lungeSpeed = 6f;
+    [SerializeField] private float lungeDuration = 0.08f;
+
+    public float MaxHealth => maxHealth;
+    public float MoveSpeed => moveSpeed;
+    public float DetectRange => detectRange;
+    public float AttackRange => attackRange;
+    public float AttackDamage => attackDamage;
+    public float AttackCooldown => attackCooldown;
+    public GameObject AttackEffect => attackEffect;
+    public float LungeSpeed => lungeSpeed;
+    public float LungeDuration => lungeDuration;
+}

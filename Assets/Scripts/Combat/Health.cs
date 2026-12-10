@@ -17,6 +17,13 @@ public class Health : MonoBehaviour, IDamageable
         Current = maxHealth;
     }
 
+    public void Initialize(float max)
+    {
+        maxHealth = max;
+        Current = max;
+        Changed?.Invoke(Current, maxHealth);
+    }
+
     public void TakeDamage(float damage)
     {
         if (IsDead)
