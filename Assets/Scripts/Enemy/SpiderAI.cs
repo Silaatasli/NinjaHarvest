@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Health), typeof(MonsterVision))]
+[RequireComponent(typeof(PathMover))]
 public class SpiderAI : MonoBehaviour
 {
     private enum State { Idle, Seek, Steal, Flee }
@@ -14,6 +15,7 @@ public class SpiderAI : MonoBehaviour
     private Rigidbody2D body;
     private Health health;
     private MonsterVision vision;
+    private PathMover mover;
     private State state = State.Idle;
     private CropPlant targetCrop;
     private CropPlant carriedCrop;
@@ -26,6 +28,7 @@ public class SpiderAI : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         health = GetComponent<Health>();
         vision = GetComponent<MonsterVision>();
+        mover = GetComponent<PathMover>();
         health.Initialize(data.MaxHealth);
         escapePoint = transform.position;
     }
@@ -129,7 +132,7 @@ public class SpiderAI : MonoBehaviour
 
     private void MoveTowards(Vector2 point)
     {
-        Vector2 direction = (point - body.position).normalized;
+        Vector2 direction = mover.DirectionTo(point);
         body.linearVelocity = direction * data.MoveSpeed;
     }
 

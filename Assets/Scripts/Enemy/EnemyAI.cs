@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Health), typeof(MonsterVision))]
+[RequireComponent(typeof(PathMover))]
 public class EnemyAI : MonoBehaviour
 {
     private enum State { Idle, Chase, Attack }
@@ -11,6 +12,7 @@ public class EnemyAI : MonoBehaviour
     private Rigidbody2D body;
     private Health health;
     private MonsterVision vision;
+    private PathMover mover;
     private IDamageable targetHealth;
     private State state = State.Idle;
     private Vector2 lastSeenPosition;
@@ -24,6 +26,7 @@ public class EnemyAI : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         health = GetComponent<Health>();
         vision = GetComponent<MonsterVision>();
+        mover = GetComponent<PathMover>();
         targetHealth = target.GetComponent<IDamageable>();
         health.Initialize(data.MaxHealth);
     }
@@ -98,7 +101,7 @@ public class EnemyAI : MonoBehaviour
         }
         else if (state == State.Chase)
         {
-            Vector2 direction = (lastSeenPosition - body.position).normalized;
+            Vector2 direction = mover.DirectionTo(lastSeenPosition);
             body.linearVelocity = direction * data.MoveSpeed;
         }
         else
