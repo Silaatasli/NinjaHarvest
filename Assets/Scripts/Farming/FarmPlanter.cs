@@ -1,15 +1,13 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Tilemaps;
 
 [RequireComponent(typeof(PlayerMovement))]
 [RequireComponent(typeof(Inventory))]
 public class FarmPlanter : MonoBehaviour
 {
     [SerializeField] private InputActionReference interactAction;
-    [SerializeField] private Tilemap farmland;
+    [SerializeField] private FarmField field;
     [SerializeField] private CropPlant cropPrefab;
     [SerializeField] private GameManager gameManager;
     [SerializeField] private Vector2 feetOffset = new Vector2(0f, -0.3f);
@@ -20,7 +18,6 @@ public class FarmPlanter : MonoBehaviour
 
     private PlayerMovement movement;
     private Inventory inventory;
-    private readonly Dictionary<Vector3Int, CropPlant> crops = new Dictionary<Vector3Int, CropPlant>();
 
     private void Awake()
     {
@@ -61,7 +58,7 @@ public class FarmPlanter : MonoBehaviour
             return;
         }
 
-        if (crops.TryGetValue(cell, out CropPlant crop))
+        if (field.TryGetCrop(cell, out CropPlant crop))
         {
             TryHarvest(cell, crop);
             return;
@@ -85,7 +82,7 @@ public class FarmPlanter : MonoBehaviour
             return;
         }
 
-        crops.Remove(cell);
+        field.Remove(cell);
         Destroy(crop.gameObject);
         movement.LockMovement(harvestDuration);
         Harvested?.Invoke(crop.Data.Produce);
@@ -93,22 +90,22 @@ public class FarmPlanter : MonoBehaviour
 
     private void TryPlant(Vector3Int cell, SeedItem seed)
     {
-        if (!farmland.HasTile(cell))
+        if (!field.IsFarmland(cell))
         {
             return;
         }
 
-        Vector3 position = farmland.GetCellCenterWorld(cell);
+        Vector3 position = field.CellCenter(cell);
         CropPlant crop = Instantiate(cropPrefab, position, Quaternion.identity);
-        crop.Init(seed.Crop, gameManager);
-        crops.Add(cell, crop);
+        crop.Init(seed.Crop, gameManager, cell);
+        field.Add(cell, crop);
         inventory.RemoveFromSelected(1);
     }
 
     private Vector3Int GetTargetCell()
     {
         Vector2 feet = (Vector2)transform.position + feetOffset;
-        Vector3Int feetCell = farmland.WorldToCell(feet);
+        Vector3Int feetCell = field.WorldToCell(feet);
         return feetCell + ToGridDirection(movement.Facing);
     }
 
@@ -123,12 +120,12 @@ public class FarmPlanter : MonoBehaviour
 
     private void UpdateCursor(Vector3Int cell)
     {
-        bool show = gameManager.State == GameManager.GameState.Day && farmland.HasTile(cell);
+        bool show = gameManager.State == GameManager.GameState.Day && field.IsFarmland(cell);
         cursor.gameObject.SetActive(show);
 
         if (show)
         {
-            cursor.position = farmland.GetCellCenterWorld(cell);
+            cursor.position = field.CellCenter(cell);
         }
     }
 }

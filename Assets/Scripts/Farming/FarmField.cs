@@ -1,0 +1,73 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+[RequireComponent(typeof(Tilemap))]
+public class FarmField : MonoBehaviour
+{
+    private Tilemap tilemap;
+    private readonly Dictionary<Vector3Int, CropPlant> crops = new Dictionary<Vector3Int, CropPlant>();
+
+    private void Awake()
+    {
+        tilemap = GetComponent<Tilemap>();
+    }
+
+    public Vector3Int WorldToCell(Vector3 position)
+    {
+        return tilemap.WorldToCell(position);
+    }
+
+    public Vector3 CellCenter(Vector3Int cell)
+    {
+        return tilemap.GetCellCenterWorld(cell);
+    }
+
+    public bool IsFarmland(Vector3Int cell)
+    {
+        return tilemap.HasTile(cell);
+    }
+
+    public bool TryGetCrop(Vector3Int cell, out CropPlant crop)
+    {
+        return crops.TryGetValue(cell, out crop);
+    }
+
+    public void Add(Vector3Int cell, CropPlant crop)
+    {
+        crops[cell] = crop;
+    }
+
+    public void Remove(Vector3Int cell)
+    {
+        crops.Remove(cell);
+    }
+
+    public CropPlant FindMostValuableCrop()
+    {
+        CropPlant best = null;
+
+        foreach (CropPlant crop in crops.Values)
+        {
+            if (best == null || crop.Value > best.Value)
+            {
+                best = crop;
+            }
+        }
+
+        return best;
+    }
+
+    public void ReturnCrop(CropPlant crop)
+    {
+        if (crops.ContainsKey(crop.Cell))
+        {
+            Destroy(crop.gameObject);
+            return;
+        }
+
+        crop.transform.SetParent(null);
+        crop.transform.position = CellCenter(crop.Cell);
+        Add(crop.Cell, crop);
+    }
+}
