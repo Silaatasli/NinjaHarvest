@@ -12,6 +12,14 @@ public class PathMover : MonoBehaviour
     private float repathTimer;
     private Vector2 currentGoal;
 
+    private void Awake()
+    {
+        if (grid == null)
+        {
+            grid = FindFirstObjectByType<PathGrid>();
+        }
+    }
+
     public void SetGrid(PathGrid pathGrid)
     {
         grid = pathGrid;

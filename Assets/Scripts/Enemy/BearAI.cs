@@ -4,7 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(PathMover))]
 public class BearAI : MonoBehaviour
 {
-    private enum State { Wander, SeekFood, Eat, Chase, Attack }
+    private enum State { Wander, SeekFood, Eat, Chase, Attack, Leave }
 
     [SerializeField] private Transform target;
     [SerializeField] private FarmField field;
@@ -16,6 +16,7 @@ public class BearAI : MonoBehaviour
     private PathMover mover;
     private IDamageable targetHealth;
     private State state = State.Wander;
+    private GameManager gameManager;
 
     private CropPlant food;
     private Health foodHealth;
@@ -37,7 +38,6 @@ public class BearAI : MonoBehaviour
         health = GetComponent<Health>();
         vision = GetComponent<MonsterVision>();
         mover = GetComponent<PathMover>();
-        targetHealth = target.GetComponent<IDamageable>();
         health.Initialize(data.MaxHealth);
         homePosition = transform.position;
         PickWanderPoint();
@@ -51,6 +51,28 @@ public class BearAI : MonoBehaviour
     private void OnDisable()
     {
         health.Died -= HandleDied;
+    }
+
+    public void Init(Transform player, FarmField farmField, GameManager manager)
+    {
+        target = player;
+        targetHealth = player.GetComponent<IDamageable>();
+        field = farmField;
+        gameManager = manager;
+        gameManager.DayStarted += HandleDayStarted;
+    }
+
+    private void OnDestroy()
+    {
+        if (gameManager != null)
+        {
+            gameManager.DayStarted -= HandleDayStarted;
+        }
+    }
+
+    private void HandleDayStarted(int day)
+    {
+        state = State.Leave;
     }
 
     private void Update()
@@ -140,6 +162,13 @@ public class BearAI : MonoBehaviour
                     Attack();
                 }
                 break;
+
+            case State.Leave:
+                if (Vector2.Distance(transform.position, homePosition) < 0.3f)
+                {
+                    Destroy(gameObject);
+                }
+                break;
         }
     }
 
@@ -148,6 +177,10 @@ public class BearAI : MonoBehaviour
         if (lungeTimer > 0f)
         {
             body.linearVelocity = lungeDirection * data.LungeSpeed;
+        }
+        else if (state == State.Leave)
+        {
+            MoveTowards(homePosition, data.MoveSpeed);
         }
         else if (state == State.Chase)
         {

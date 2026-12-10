@@ -22,6 +22,8 @@ public class SpiderAI : MonoBehaviour
     private Vector2 escapePoint;
     private float stealTimer;
     private float lostSightTimer;
+    private GameManager gameManager;
+    private bool leaving;
 
     private void Awake()
     {
@@ -36,11 +38,36 @@ public class SpiderAI : MonoBehaviour
     private void OnEnable()
     {
         health.Died += HandleDied;
+        health.Changed += HandleDamaged;
     }
 
     private void OnDisable()
     {
         health.Died -= HandleDied;
+        health.Changed -= HandleDamaged;
+    }
+
+    public void Init(Transform target, FarmField farmField, GameManager manager)
+    {
+        player = target;
+        field = farmField;
+        gameManager = manager;
+        gameManager.DayStarted += HandleDayStarted;
+    }
+
+    private void OnDestroy()
+    {
+        if (gameManager != null)
+        {
+            gameManager.DayStarted -= HandleDayStarted;
+        }
+    }
+
+    private void HandleDayStarted(int day)
+    {
+        leaving = true;
+        targetCrop = null;
+        state = State.Flee;
     }
 
     private void Update()
@@ -51,26 +78,15 @@ public class SpiderAI : MonoBehaviour
         switch (state)
         {
             case State.Idle:
-                if (seesPlayer)
+                targetCrop = field.FindMostValuableCrop();
+                if (targetCrop != null)
                 {
-                    state = State.Flee;
-                }
-                else
-                {
-                    targetCrop = field.FindMostValuableCrop();
-                    if (targetCrop != null)
-                    {
-                        state = State.Seek;
-                    }
+                    state = State.Seek;
                 }
                 break;
 
             case State.Seek:
-                if (seesPlayer)
-                {
-                    state = State.Flee;
-                }
-                else if (targetCrop == null)
+                if (targetCrop == null)
                 {
                     state = State.Idle;
                 }
@@ -82,11 +98,7 @@ public class SpiderAI : MonoBehaviour
                 break;
 
             case State.Steal:
-                if (seesPlayer)
-                {
-                    state = State.Flee;
-                }
-                else if (targetCrop == null)
+                if (targetCrop == null)
                 {
                     state = State.Idle;
                 }
@@ -102,7 +114,7 @@ public class SpiderAI : MonoBehaviour
                 break;
 
             case State.Flee:
-                if (carriedCrop == null && lostSightTimer > data.MemoryTime)
+                if (!leaving && carriedCrop == null && lostSightTimer > data.MemoryTime)
                 {
                     state = State.Idle;
                 }
@@ -153,6 +165,12 @@ public class SpiderAI : MonoBehaviour
         }
 
         Destroy(gameObject);
+    }
+
+    private void HandleDamaged(float current, float max)
+    {
+        targetCrop = null;
+        state = State.Flee;
     }
 
     private void HandleDied()
