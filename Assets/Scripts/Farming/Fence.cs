@@ -4,6 +4,7 @@ using UnityEngine;
 public class Fence : MonoBehaviour
 {
     [SerializeField] private FenceTier[] tiers;
+    [SerializeField] private PathGrid grid;
 
     private readonly List<FenceSegment> segments = new List<FenceSegment>();
     private int tierIndex;
@@ -14,6 +15,13 @@ public class Fence : MonoBehaviour
     private void Start()
     {
         GetComponentsInChildren(segments);
+
+        foreach (FenceSegment segment in segments)
+        {
+            segment.Broken += HandleBroken;
+            segment.Repaired += HandleRepaired;
+        }
+
         ApplyCurrentTier();
     }
 
@@ -34,6 +42,22 @@ public class Fence : MonoBehaviour
         foreach (FenceSegment segment in segments)
         {
             segment.ApplyTier(CurrentTier);
+            grid.SetFence(CellOf(segment), true);
         }
+    }
+
+    private void HandleBroken(FenceSegment segment)
+    {
+        grid.SetFence(CellOf(segment), false);
+    }
+
+    private void HandleRepaired(FenceSegment segment)
+    {
+        grid.SetFence(CellOf(segment), true);
+    }
+
+    private Vector3Int CellOf(FenceSegment segment)
+    {
+        return grid.WorldToCell(segment.transform.position);
     }
 }

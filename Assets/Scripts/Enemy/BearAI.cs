@@ -231,6 +231,19 @@ public class BearAI : MonoBehaviour
             Instantiate(data.AttackEffect, target.position, Quaternion.identity);
         }
     }
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (state == State.Eat || state == State.Attack || cooldownTimer > 0f)
+        {
+            return;
+        }
+
+        if (collision.collider.TryGetComponent(out FenceSegment fence))
+        {
+            fence.GetComponent<Health>().TakeDamage(data.AttackDamage);
+            cooldownTimer = data.AttackCooldown;
+        }
+    }
 
     private void HandleDied()
     {

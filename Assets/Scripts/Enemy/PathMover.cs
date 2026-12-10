@@ -6,6 +6,7 @@ public class PathMover : MonoBehaviour
     [SerializeField] private PathGrid grid;
     [SerializeField] private float repathInterval = 0.5f;
     [SerializeField] private float waypointReach = 0.15f;
+    [SerializeField] private int fenceCost;
 
     private List<Vector2> path;
     private int index;
@@ -38,7 +39,7 @@ public class PathMover : MonoBehaviour
 
         if (path == null || repathTimer <= 0f || Vector2.Distance(goal, currentGoal) > 1f)
         {
-            path = grid.FindPath(position, goal);
+            path = grid.FindPath(position, goal, fenceCost);
             index = 0;
             repathTimer = repathInterval;
             currentGoal = goal;

@@ -17,6 +17,8 @@ public class PathGrid : MonoBehaviour
     private BoundsInt bounds;
     private bool[,] walkable;
 
+    private readonly HashSet<Vector3Int> fenceCells = new HashSet<Vector3Int>();
+
     private void Awake()
     {
         Build();
@@ -63,7 +65,23 @@ public class PathGrid : MonoBehaviour
         return walkable[x, y];
     }
 
-    public List<Vector2> FindPath(Vector2 start, Vector2 goal)
+    public Vector3Int WorldToCell(Vector2 position)
+    {
+        return ground.WorldToCell(position);
+    }
+
+    public void SetFence(Vector3Int cell, bool hasFence)
+    {
+        if (hasFence)
+        {
+            fenceCells.Add(cell);
+        }
+        else
+        {
+            fenceCells.Remove(cell);
+        }
+    }
+    public List<Vector2> FindPath(Vector2 start, Vector2 goal, int fenceCost)
     {
         Vector3Int startCell = ground.WorldToCell(start);
         Vector3Int goalCell = ground.WorldToCell(goal);
@@ -92,7 +110,14 @@ public class PathGrid : MonoBehaviour
                     continue;
                 }
 
-                int cost = gScore[current] + 1;
+                bool isFence = fenceCells.Contains(next);
+
+                if (isFence && fenceCost <= 0 && next != goalCell)
+                {
+                    continue;
+                }
+
+                int cost = gScore[current] + (isFence ? fenceCost : 1);
 
                 if (!gScore.TryGetValue(next, out int oldCost) || cost < oldCost)
                 {

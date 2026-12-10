@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8722638632510166242}
   - component: {fileID: 8066942982544775560}
   - component: {fileID: 6933845624414176826}
+  - component: {fileID: 8284400189568022897}
   m_Layer: 7
   m_Name: FenceSegment
   m_TagString: Untagged
@@ -181,3 +182,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FenceSegment
   shape: 0
+--- !u!114 &8284400189568022897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3729104824903799258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a036c85f6f1e2e4685a2f38d622abf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFeedback
+  chipsPrefab: {fileID: 6248524060857185028, guid: 18c758d71f66d264586e4e2b13382952, type: 3}
+  shakeDuration: 0.25
+  shakeStrength: 0.15
