@@ -10,6 +10,8 @@ public class MonsterData : ScriptableObject
     [Header("Senses")]
     [SerializeField] private float detectRange = 5f;
 
+    [SerializeField] private float memoryTime = 2f;
+
     [Header("Attack")]
     [SerializeField] private float attackRange = 1.1f;
     [SerializeField] private float attackDamage = 10f;
@@ -25,6 +27,7 @@ public class MonsterData : ScriptableObject
     public float AttackDamage => attackDamage;
     public float AttackCooldown => attackCooldown;
     public GameObject AttackEffect => attackEffect;
+    public float MemoryTime => memoryTime;
     public float LungeSpeed => lungeSpeed;
     public float LungeDuration => lungeDuration;
 }

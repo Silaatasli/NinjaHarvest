@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(Health))]
+[RequireComponent(typeof(Rigidbody2D), typeof(Health), typeof(MonsterVision))]
 public class EnemyAI : MonoBehaviour
 {
     private enum State { Idle, Chase, Attack }
@@ -10,8 +10,11 @@ public class EnemyAI : MonoBehaviour
 
     private Rigidbody2D body;
     private Health health;
+    private MonsterVision vision;
     private IDamageable targetHealth;
     private State state = State.Idle;
+    private Vector2 lastSeenPosition;
+    private float lostSightTimer;
     private float cooldownTimer;
     private float lungeTimer;
     private Vector2 lungeDirection;
@@ -20,6 +23,7 @@ public class EnemyAI : MonoBehaviour
     {
         body = GetComponent<Rigidbody2D>();
         health = GetComponent<Health>();
+        vision = GetComponent<MonsterVision>();
         targetHealth = target.GetComponent<IDamageable>();
         health.Initialize(data.MaxHealth);
     }
@@ -39,22 +43,35 @@ public class EnemyAI : MonoBehaviour
         cooldownTimer -= Time.deltaTime;
         lungeTimer -= Time.deltaTime;
         float distance = Vector2.Distance(transform.position, target.position);
+        bool canSee = vision.CanSee(target, data.DetectRange);
+
+        if (canSee)
+        {
+            lastSeenPosition = target.position;
+            lostSightTimer = 0f;
+        }
+        else
+        {
+            lostSightTimer += Time.deltaTime;
+        }
 
         switch (state)
         {
             case State.Idle:
-                if (distance <= data.DetectRange)
+                if (canSee)
                 {
                     state = State.Chase;
                 }
                 break;
 
             case State.Chase:
-                if (distance > data.DetectRange)
+                bool reachedLastSeen = Vector2.Distance(transform.position, lastSeenPosition) < 0.2f;
+
+                if (!canSee && (reachedLastSeen || lostSightTimer > data.MemoryTime))
                 {
                     state = State.Idle;
                 }
-                else if (distance <= data.AttackRange)
+                else if (canSee && distance <= data.AttackRange)
                 {
                     state = State.Attack;
                 }
@@ -81,7 +98,7 @@ public class EnemyAI : MonoBehaviour
         }
         else if (state == State.Chase)
         {
-            Vector2 direction = ((Vector2)target.position - body.position).normalized;
+            Vector2 direction = (lastSeenPosition - body.position).normalized;
             body.linearVelocity = direction * data.MoveSpeed;
         }
         else
