@@ -7,7 +7,16 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] private InputActionReference rollAction;
+    [SerializeField] private InputActionReference sprintAction;
     [SerializeField] private float moveSpeed = 4f;
+
+    [Header("Sprint")]
+    [SerializeField] private float sprintMultiplier = 1.6f;
+    [SerializeField] private float maxStamina = 100f;
+    [SerializeField] private float staminaDrain = 30f;
+    [SerializeField] private float staminaRegen = 20f;
+    [SerializeField] private float regenDelay = 0.6f;
+    [SerializeField] private float recoverThreshold = 30f;
 
     [Header("Roll")]
     [SerializeField] private float rollSpeed = 9f;
@@ -16,7 +25,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float rollBufferTime = 0.15f;
 
     public event Action RollStarted;
+    public event Action<float, float> StaminaChanged;
+    public float Stamina { get; private set; }
+    public bool IsSprinting { get; private set; }
     public bool IsRolling => rollTimer > 0f;
+    public bool IsLocked => lockTimer > 0f;
     public Vector2 Facing => facing;
 
     private Rigidbody2D body;
@@ -27,24 +40,27 @@ public class PlayerMovement : MonoBehaviour
     private float cooldownTimer;
     private float bufferTimer;
     private float lockTimer;
-
-    public bool IsLocked => lockTimer > 0f;
+    private float regenTimer;
+    private bool exhausted;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+        Stamina = maxStamina;
     }
 
     private void OnEnable()
     {
         moveAction.action.Enable();
         rollAction.action.Enable();
+        sprintAction.action.Enable();
     }
 
     private void OnDisable()
     {
         moveAction.action.Disable();
         rollAction.action.Disable();
+        sprintAction.action.Disable();
     }
 
     public void LockMovement(float duration)
@@ -58,10 +74,13 @@ public class PlayerMovement : MonoBehaviour
         if (IsLocked)
         {
             moveInput = Vector2.zero;
+            IsSprinting = false;
             return;
         }
 
         moveInput = moveAction.action.ReadValue<Vector2>();
+        UpdateStamina();
+
         if (moveInput.sqrMagnitude > 0.01f)
         {
             facing = moveInput.normalized;
@@ -82,6 +101,44 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    private void UpdateStamina()
+    {
+        float before = Stamina;
+        bool wantsSprint = sprintAction.action.IsPressed() && moveInput.sqrMagnitude > 0.01f;
+
+        if (wantsSprint && !exhausted)
+        {
+            IsSprinting = true;
+            Stamina = Mathf.Max(Stamina - staminaDrain * Time.deltaTime, 0f);
+            regenTimer = regenDelay;
+
+            if (Stamina <= 0f)
+            {
+                exhausted = true;
+            }
+        }
+        else
+        {
+            IsSprinting = false;
+            regenTimer -= Time.deltaTime;
+
+            if (regenTimer <= 0f)
+            {
+                Stamina = Mathf.Min(Stamina + staminaRegen * Time.deltaTime, maxStamina);
+            }
+
+            if (exhausted && Stamina >= recoverThreshold)
+            {
+                exhausted = false;
+            }
+        }
+
+        if (Stamina != before)
+        {
+            StaminaChanged?.Invoke(Stamina, maxStamina);
+        }
+    }
+
     private void StartRoll()
     {
         rollDirection = facing;
@@ -93,6 +150,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        body.linearVelocity = IsRolling ? rollDirection * rollSpeed : moveInput * moveSpeed;
+        float speed = IsSprinting ? moveSpeed * sprintMultiplier : moveSpeed;
+        body.linearVelocity = IsRolling ? rollDirection * rollSpeed : moveInput * speed;
     }
 }
