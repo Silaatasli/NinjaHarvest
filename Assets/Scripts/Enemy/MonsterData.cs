@@ -12,6 +12,15 @@ public class MonsterData : ScriptableObject
 
     [SerializeField] private float memoryTime = 2f;
 
+    [Header("Food")]
+    [SerializeField] private float eatRange = 0.6f;
+    [SerializeField] private float eatDamage = 5f;
+    [SerializeField] private float eatInterval = 1f;
+
+    [Header("Wander")]
+    [SerializeField] private float wanderRadius = 3f;
+    [SerializeField] private float wanderInterval = 3f;
+
     [Header("Attack")]
     [SerializeField] private float attackRange = 1.1f;
     [SerializeField] private float attackDamage = 10f;
@@ -23,6 +32,11 @@ public class MonsterData : ScriptableObject
     public float MaxHealth => maxHealth;
     public float MoveSpeed => moveSpeed;
     public float DetectRange => detectRange;
+    public float EatRange => eatRange;
+    public float EatDamage => eatDamage;
+    public float EatInterval => eatInterval;
+    public float WanderRadius => wanderRadius;
+    public float WanderInterval => wanderInterval;
     public float AttackRange => attackRange;
     public float AttackDamage => attackDamage;
     public float AttackCooldown => attackCooldown;

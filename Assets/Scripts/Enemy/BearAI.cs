@@ -2,11 +2,12 @@ using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Health), typeof(MonsterVision))]
 [RequireComponent(typeof(PathMover))]
-public class EnemyAI : MonoBehaviour
+public class BearAI : MonoBehaviour
 {
-    private enum State { Idle, Chase, Attack }
+    private enum State { Wander, SeekFood, Eat, Chase, Attack }
 
     [SerializeField] private Transform target;
+    [SerializeField] private FarmField field;
     [SerializeField] private MonsterData data;
 
     private Rigidbody2D body;
@@ -14,7 +15,16 @@ public class EnemyAI : MonoBehaviour
     private MonsterVision vision;
     private PathMover mover;
     private IDamageable targetHealth;
-    private State state = State.Idle;
+    private State state = State.Wander;
+
+    private CropPlant food;
+    private Health foodHealth;
+    private float eatTimer;
+
+    private Vector2 homePosition;
+    private Vector2 wanderPoint;
+    private float wanderTimer;
+
     private Vector2 lastSeenPosition;
     private float lostSightTimer;
     private float cooldownTimer;
@@ -29,6 +39,8 @@ public class EnemyAI : MonoBehaviour
         mover = GetComponent<PathMover>();
         targetHealth = target.GetComponent<IDamageable>();
         health.Initialize(data.MaxHealth);
+        homePosition = transform.position;
+        PickWanderPoint();
     }
 
     private void OnEnable()
@@ -58,12 +70,50 @@ public class EnemyAI : MonoBehaviour
             lostSightTimer += Time.deltaTime;
         }
 
+        if (canSee && (state == State.Wander || state == State.SeekFood || state == State.Eat))
+        {
+            state = State.Chase;
+        }
+
         switch (state)
         {
-            case State.Idle:
-                if (canSee)
+            case State.Wander:
+                wanderTimer -= Time.deltaTime;
+                if (FindFood())
                 {
-                    state = State.Chase;
+                    state = State.SeekFood;
+                }
+                else if (wanderTimer <= 0f)
+                {
+                    PickWanderPoint();
+                }
+                break;
+
+            case State.SeekFood:
+                if (food == null)
+                {
+                    state = State.Wander;
+                }
+                else if (Vector2.Distance(transform.position, food.transform.position) <= data.EatRange)
+                {
+                    eatTimer = 0f;
+                    state = State.Eat;
+                }
+                break;
+
+            case State.Eat:
+                if (food == null)
+                {
+                    state = State.Wander;
+                }
+                else
+                {
+                    eatTimer -= Time.deltaTime;
+                    if (eatTimer <= 0f)
+                    {
+                        foodHealth.TakeDamage(data.EatDamage);
+                        eatTimer = data.EatInterval;
+                    }
                 }
                 break;
 
@@ -72,7 +122,7 @@ public class EnemyAI : MonoBehaviour
 
                 if (!canSee && (reachedLastSeen || lostSightTimer > data.MemoryTime))
                 {
-                    state = State.Idle;
+                    state = State.Wander;
                 }
                 else if (canSee && distance <= data.AttackRange)
                 {
@@ -101,13 +151,38 @@ public class EnemyAI : MonoBehaviour
         }
         else if (state == State.Chase)
         {
-            Vector2 direction = mover.DirectionTo(lastSeenPosition);
-            body.linearVelocity = direction * data.MoveSpeed;
+            MoveTowards(lastSeenPosition, data.MoveSpeed);
+        }
+        else if (state == State.SeekFood && food != null)
+        {
+            MoveTowards(food.transform.position, data.MoveSpeed);
+        }
+        else if (state == State.Wander && Vector2.Distance(body.position, wanderPoint) > 0.3f)
+        {
+            MoveTowards(wanderPoint, data.MoveSpeed * 0.5f);
         }
         else
         {
             body.linearVelocity = Vector2.zero;
         }
+    }
+
+    private void MoveTowards(Vector2 point, float speed)
+    {
+        body.linearVelocity = mover.DirectionTo(point) * speed;
+    }
+
+    private bool FindFood()
+    {
+        food = field.FindNearestCrop(transform.position);
+        foodHealth = food != null ? food.GetComponent<Health>() : null;
+        return food != null;
+    }
+
+    private void PickWanderPoint()
+    {
+        wanderPoint = homePosition + Random.insideUnitCircle * data.WanderRadius;
+        wanderTimer = data.WanderInterval;
     }
 
     private void Attack()

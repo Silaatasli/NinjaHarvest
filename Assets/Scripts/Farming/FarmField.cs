@@ -58,6 +58,24 @@ public class FarmField : MonoBehaviour
         return best;
     }
 
+    public CropPlant FindNearestCrop(Vector2 from)
+    {
+        CropPlant nearest = null;
+        float nearestDistance = float.MaxValue;
+
+        foreach (CropPlant crop in crops.Values)
+        {
+            float distance = ((Vector2)crop.transform.position - from).sqrMagnitude;
+            if (distance < nearestDistance)
+            {
+                nearest = crop;
+                nearestDistance = distance;
+            }
+        }
+
+        return nearest;
+    }
+
     public void ReturnCrop(CropPlant crop)
     {
         if (crops.ContainsKey(crop.Cell))

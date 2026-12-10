@@ -16,3 +16,4 @@ MonoBehaviour:
   - {fileID: -7982100037574052958, guid: 53bd4f782272b2f49b72af2c37d56695, type: 3}
   - {fileID: -8866396985925323434, guid: 53bd4f782272b2f49b72af2c37d56695, type: 3}
   produce: {fileID: 11400000, guid: 7c8bf1ea38684dd2b09fe3df799b35ea, type: 2}
+  damagedProduce: {fileID: 11400000, guid: c4a06d507c2c4d1cacbf168f7079f604, type: 2}

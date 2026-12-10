@@ -77,7 +77,9 @@ public class FarmPlanter : MonoBehaviour
             return;
         }
 
-        if (!inventory.Add(crop.Data.Produce, 1))
+        ProduceItem item = crop.HarvestItem;
+
+        if (!inventory.Add(item, 1))
         {
             return;
         }
@@ -85,7 +87,7 @@ public class FarmPlanter : MonoBehaviour
         field.Remove(cell);
         Destroy(crop.gameObject);
         movement.LockMovement(harvestDuration);
-        Harvested?.Invoke(crop.Data.Produce);
+        Harvested?.Invoke(item);
     }
 
     private void TryPlant(Vector3Int cell, SeedItem seed)
@@ -97,7 +99,7 @@ public class FarmPlanter : MonoBehaviour
 
         Vector3 position = field.CellCenter(cell);
         CropPlant crop = Instantiate(cropPrefab, position, Quaternion.identity);
-        crop.Init(seed.Crop, gameManager, cell);
+        crop.Init(seed.Crop, gameManager, field, cell);
         field.Add(cell, crop);
         inventory.RemoveFromSelected(1);
     }
