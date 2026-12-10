@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e73ab477b6560ce4884ebfbcd7c9df8f, type: 3}
+  m_Name: IronFence
+  m_EditorClassIdentifier: Assembly-CSharp::FenceTier
+  displayName: Iron Fence
+  maxHealth: 80
+  repairCost: 10
+  sprites:
+  - {fileID: -3096373900925156410, guid: a2aff6d94138c2843a15c971be9e9574, type: 3}
+  - {fileID: -5036530175512083034, guid: a2aff6d94138c2843a15c971be9e9574, type: 3}
+  - {fileID: 2080400726611906434, guid: a2aff6d94138c2843a15c971be9e9574, type: 3}
+  - {fileID: -2181851014628023799, guid: a2aff6d94138c2843a15c971be9e9574, type: 3}
+  - {fileID: -4299040060375486029, guid: a2aff6d94138c2843a15c971be9e9574, type: 3}
+  - {fileID: 8707480186659391165, guid: a2aff6d94138c2843a15c971be9e9574, type: 3}
