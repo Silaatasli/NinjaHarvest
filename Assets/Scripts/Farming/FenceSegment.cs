@@ -14,6 +14,7 @@ public class FenceSegment : MonoBehaviour
     public event Action<FenceSegment> Repaired;
 
     public bool IsBroken { get; private set; }
+    public bool NeedsRepair => health.Current < health.Max;
 
     private void Awake()
     {

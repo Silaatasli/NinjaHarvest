@@ -39,6 +39,8 @@ public class PixelTextOutline : MonoBehaviour
             text.font = label.font;
             text.fontSize = label.fontSize;
             text.alignment = label.alignment;
+            text.characterSpacing = label.characterSpacing;
+            text.wordSpacing = label.wordSpacing;
             text.color = outlineColor;
             text.raycastTarget = false;
             copies[i] = text;
