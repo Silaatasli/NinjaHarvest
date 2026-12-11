@@ -18,7 +18,7 @@ public class BearAI : MonoBehaviour
     private State state = State.Wander;
     private GameManager gameManager;
 
-    private CropPlant food;
+    private Transform food;
     private Health foodHealth;
     private float eatTimer;
 
@@ -116,7 +116,7 @@ public class BearAI : MonoBehaviour
                 {
                     state = State.Wander;
                 }
-                else if (Vector2.Distance(transform.position, food.transform.position) <= data.EatRange)
+                else if (Vector2.Distance(transform.position, food.position) <= data.EatRange)
                 {
                     eatTimer = 0f;
                     state = State.Eat;
@@ -188,7 +188,7 @@ public class BearAI : MonoBehaviour
         }
         else if (state == State.SeekFood && food != null)
         {
-            MoveTowards(food.transform.position, data.MoveSpeed);
+            MoveTowards(food.position, data.MoveSpeed);
         }
         else if (state == State.Wander && Vector2.Distance(body.position, wanderPoint) > 0.3f)
         {
@@ -207,9 +207,39 @@ public class BearAI : MonoBehaviour
 
     private bool FindFood()
     {
-        food = field.FindNearestCrop(transform.position);
-        foodHealth = food != null ? food.GetComponent<Health>() : null;
+        food = null;
+        foodHealth = null;
+        float bestScore = 0f;
+
+        foreach (CropPlant crop in field.Crops)
+        {
+            float score = Score(crop.Value, crop.transform.position);
+            if (score > bestScore)
+            {
+                bestScore = score;
+                food = crop.transform;
+                foodHealth = crop.GetComponent<Health>();
+            }
+        }
+
+        Sunflower sunflower = field.Sunflower;
+        if (sunflower != null && !sunflower.IsDead)
+        {
+            float score = Score(data.SunflowerAppeal, sunflower.transform.position);
+            if (score > bestScore)
+            {
+                food = sunflower.transform;
+                foodHealth = sunflower.GetComponent<Health>();
+            }
+        }
+
         return food != null;
+    }
+
+    private float Score(float value, Vector2 position)
+    {
+        float distance = Vector2.Distance(transform.position, position);
+        return value / (1f + distance);
     }
 
     private void PickWanderPoint()

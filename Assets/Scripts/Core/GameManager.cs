@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     public event Action<int> DayStarted;
     public event Action<int> NightStarted;
     public event Action GameWon;
+    public event Action<string> GameLost;
 
     public GameState State { get; private set; }
     public int CurrentDay { get; private set; }
@@ -65,6 +66,18 @@ public class GameManager : MonoBehaviour
         timer = nightDuration;
         Debug.Log($"Night {CurrentDay} started");
         NightStarted?.Invoke(CurrentDay);
+    }
+
+    public void Lose(string reason)
+    {
+        if (State == GameState.Won || State == GameState.Lost)
+        {
+            return;
+        }
+
+        State = GameState.Lost;
+        Debug.Log($"Game over: {reason}");
+        GameLost?.Invoke(reason);
     }
 
     private void Win()

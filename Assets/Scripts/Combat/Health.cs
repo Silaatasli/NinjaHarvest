@@ -24,6 +24,17 @@ public class Health : MonoBehaviour, IDamageable
         Changed?.Invoke(Current, maxHealth);
     }
 
+    public void Heal(float amount)
+    {
+        if (IsDead)
+        {
+            return;
+        }
+
+        Current = Mathf.Min(Current + amount, maxHealth);
+        Changed?.Invoke(Current, maxHealth);
+    }
+
     public void TakeDamage(float damage)
     {
         if (IsDead)

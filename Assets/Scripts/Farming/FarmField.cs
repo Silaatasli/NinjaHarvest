@@ -5,8 +5,14 @@ using UnityEngine.Tilemaps;
 [RequireComponent(typeof(Tilemap))]
 public class FarmField : MonoBehaviour
 {
+    [SerializeField] private Sunflower sunflower;
+
     private Tilemap tilemap;
     private readonly Dictionary<Vector3Int, CropPlant> crops = new Dictionary<Vector3Int, CropPlant>();
+    private readonly HashSet<Vector3Int> reservedCells = new HashSet<Vector3Int>();
+
+    public Sunflower Sunflower => sunflower;
+    public IEnumerable<CropPlant> Crops => crops.Values;
 
     private void Awake()
     {
@@ -25,7 +31,12 @@ public class FarmField : MonoBehaviour
 
     public bool IsFarmland(Vector3Int cell)
     {
-        return tilemap.HasTile(cell);
+        return tilemap.HasTile(cell) && !reservedCells.Contains(cell);
+    }
+
+    public void Reserve(Vector3Int cell)
+    {
+        reservedCells.Add(cell);
     }
 
     public bool TryGetCrop(Vector3Int cell, out CropPlant crop)
