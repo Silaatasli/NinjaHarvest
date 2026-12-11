@@ -64,7 +64,12 @@ public class Inventory : MonoBehaviour
 
     public void RemoveFromSelected(int amount)
     {
-        InventorySlot slot = SelectedSlot;
+        RemoveAt(SelectedIndex, amount);
+    }
+
+    public void RemoveAt(int index, int amount)
+    {
+        InventorySlot slot = slots[index];
         slot.count -= amount;
 
         if (slot.count <= 0)

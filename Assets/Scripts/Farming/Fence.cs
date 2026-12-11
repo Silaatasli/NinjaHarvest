@@ -11,6 +11,7 @@ public class Fence : MonoBehaviour
 
     public FenceTier CurrentTier => tiers[tierIndex];
     public bool CanUpgrade => tierIndex < tiers.Length - 1;
+    public FenceTier NextTier => CanUpgrade ? tiers[tierIndex + 1] : null;
 
     private void Start()
     {

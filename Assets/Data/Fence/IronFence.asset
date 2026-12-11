@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Iron Fence
   maxHealth: 80
   repairCost: 10
+  upgradeCost: 60
   sprites:
   - {fileID: -3096373900925156410, guid: a2aff6d94138c2843a15c971be9e9574, type: 3}
   - {fileID: -5036530175512083034, guid: a2aff6d94138c2843a15c971be9e9574, type: 3}

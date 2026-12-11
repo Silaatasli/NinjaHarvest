@@ -1,0 +1,100 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Shop : MonoBehaviour
+{
+    [SerializeField] private GameManager gameManager;
+    [SerializeField] private Inventory inventory;
+    [SerializeField] private Wallet wallet;
+    [SerializeField] private InputActionReference interactAction;
+    [SerializeField] private SeedItem[] seeds;
+    [SerializeField] private Fence fence;
+
+    public event Action Opened;
+    public event Action Closed;
+
+    public bool IsOpen { get; private set; }
+    public Inventory Inventory => inventory;
+    public Wallet Wallet => wallet;
+    public SeedItem[] Seeds => seeds;
+    public Fence Fence => fence;
+
+    private bool playerInRange;
+
+    private void OnEnable()
+    {
+        interactAction.action.Enable();
+    }
+
+    private void Update()
+    {
+        if (!playerInRange) return;
+
+        if (IsOpen && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            Close();
+        }
+        else if (interactAction.action.WasPressedThisFrame())
+        {
+            if (IsOpen) Close();
+            else if (gameManager.State == GameManager.GameState.Day) Open();
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.GetComponent<PlayerMovement>() != null) playerInRange = true;
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.GetComponent<PlayerMovement>() != null) playerInRange = false;
+    }
+
+    private void Open()
+    {
+        IsOpen = true;
+        Time.timeScale = 0f;
+        Opened?.Invoke();
+    }
+
+    public void Close()
+    {
+        IsOpen = false;
+        Time.timeScale = 1f;
+        Closed?.Invoke();
+    }
+
+    public bool Sell(int slotIndex)
+    {
+        InventorySlot slot = inventory.GetSlot(slotIndex);
+        if (slot.IsEmpty || slot.item is not ProduceItem) return false;
+
+        wallet.Add(slot.item.Price);
+        inventory.RemoveAt(slotIndex, 1);
+        return true;
+    }
+
+    public bool Buy(ItemData item)
+    {
+        if (!wallet.TrySpend(item.Price)) return false;
+
+        if (!inventory.Add(item, 1))
+        {
+            wallet.Add(item.Price);
+            return false;
+        }
+
+        return true;
+    }
+
+    public bool UpgradeFence()
+    {
+        if (!fence.CanUpgrade) return false;
+        if (!wallet.TrySpend(fence.NextTier.UpgradeCost)) return false;
+
+        fence.Upgrade();
+        return true;
+    }
+}
