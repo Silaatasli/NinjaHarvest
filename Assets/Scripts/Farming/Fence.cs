@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,6 +9,8 @@ public class Fence : MonoBehaviour
 
     private readonly List<FenceSegment> segments = new List<FenceSegment>();
     private int tierIndex;
+
+    public event Action Upgraded;
 
     public FenceTier CurrentTier => tiers[tierIndex];
     public bool CanUpgrade => tierIndex < tiers.Length - 1;
@@ -37,6 +40,7 @@ public class Fence : MonoBehaviour
 
         tierIndex++;
         ApplyCurrentTier();
+        Upgraded?.Invoke();
     }
 
     private void ApplyCurrentTier()

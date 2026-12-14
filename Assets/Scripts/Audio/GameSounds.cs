@@ -1,0 +1,42 @@
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "GameSounds", menuName = "NinjaHarvest/Game Sounds")]
+public class GameSounds : ScriptableObject
+{
+    [Header("Music")]
+    public AudioClip menuMusic;
+    public AudioClip dayMusic;
+    public AudioClip nightMusic;
+    public AudioClip victoryJingle;
+    public AudioClip gameOverJingle;
+
+    [Header("Player")]
+    public AudioClip slash;
+    public AudioClip roll;
+    public AudioClip playerHurt;
+
+    [Header("Monsters")]
+    public AudioClip monsterHit;
+    public AudioClip monsterDeath;
+
+    [Header("Farm")]
+    public AudioClip harvest;
+    public AudioClip plant;
+    public AudioClip sunflowerHurt;
+
+    [Header("Gold")]
+    public AudioClip coinGain;
+    public AudioClip coinSpend;
+    public AudioClip denied;
+
+    [Header("Fence")]
+    public AudioClip fenceHit;
+    public AudioClip fenceBreak;
+    public AudioClip fenceRepair;
+    public AudioClip upgrade;
+
+    [Header("Day cycle and UI")]
+    public AudioClip morning;
+    public AudioClip nightAlert;
+    public AudioClip uiClick;
+}

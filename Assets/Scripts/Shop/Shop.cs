@@ -13,6 +13,7 @@ public class Shop : MonoBehaviour
 
     public event Action Opened;
     public event Action Closed;
+    public event Action PurchaseFailed;
 
     public bool IsOpen { get; private set; }
     public int ClosedFrame { get; private set; } = -1;
@@ -80,7 +81,11 @@ public class Shop : MonoBehaviour
 
     public bool Buy(ItemData item)
     {
-        if (!wallet.TrySpend(item.Price)) return false;
+        if (!wallet.TrySpend(item.Price))
+        {
+            PurchaseFailed?.Invoke();
+            return false;
+        }
 
         if (!inventory.Add(item, 1))
         {
@@ -94,7 +99,11 @@ public class Shop : MonoBehaviour
     public bool UpgradeFence()
     {
         if (!fence.CanUpgrade) return false;
-        if (!wallet.TrySpend(fence.NextTier.UpgradeCost)) return false;
+        if (!wallet.TrySpend(fence.NextTier.UpgradeCost))
+        {
+            PurchaseFailed?.Invoke();
+            return false;
+        }
 
         fence.Upgrade();
         return true;

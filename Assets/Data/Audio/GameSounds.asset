@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3eba1488c466ab42a55c754c9ede433, type: 3}
+  m_Name: GameSounds
+  m_EditorClassIdentifier: Assembly-CSharp::GameSounds
+  menuMusic: {fileID: 8300000, guid: 9fba616040c4e994e96a4cea30aab871, type: 3}
+  dayMusic: {fileID: 8300000, guid: de718f1ea98bd224ea53b12deebca120, type: 3}
+  nightMusic: {fileID: 8300000, guid: c5fc2419d36f3624d893a81afd8da05f, type: 3}
+  victoryJingle: {fileID: 8300000, guid: 8f844352a505968419558b1829903fae, type: 3}
+  gameOverJingle: {fileID: 8300000, guid: 30afbe7f9deaf2648b21feb19bcd557f, type: 3}
+  slash: {fileID: 8300000, guid: 5720e1da9f4fe824c9d37cf371c1e491, type: 3}
+  roll: {fileID: 8300000, guid: 9463babcf6767984784fce78609b8946, type: 3}
+  playerHurt: {fileID: 8300000, guid: 74acf7355766e8d41bdafaab150668ce, type: 3}
+  monsterHit: {fileID: 8300000, guid: 6160ce210a340054592c7793732ba7ef, type: 3}
+  monsterDeath: {fileID: 8300000, guid: f6b7ed6d87998c04bad27bf9b4ab9805, type: 3}
+  harvest: {fileID: 8300000, guid: c99585dd5dee8a54a9462c7a6c30ba6e, type: 3}
+  plant: {fileID: 8300000, guid: db8f00578c578b549b9d1363d2981dfd, type: 3}
+  sunflowerHurt: {fileID: 8300000, guid: 862d6ae569e9e9946b8f460335742adb, type: 3}
+  coinGain: {fileID: 8300000, guid: 04ba7526f9770604c8e8827beed8c104, type: 3}
+  coinSpend: {fileID: 8300000, guid: 66c7008947416d646ba869115703ed0f, type: 3}
+  denied: {fileID: 8300000, guid: 9c3822633cde3174ca0ddeb85fb33bd5, type: 3}
+  fenceHit: {fileID: 8300000, guid: 4c7d74add05e5264d83706472984a678, type: 3}
+  fenceBreak: {fileID: 8300000, guid: 439640737ff3284409c62d6cb5e9c00f, type: 3}
+  fenceRepair: {fileID: 8300000, guid: 3d1dbfa760f5ffb41b7d3b7d86c26a00, type: 3}
+  upgrade: {fileID: 8300000, guid: b14780ea6c1bfd14990f27b545dd4a49, type: 3}
+  morning: {fileID: 8300000, guid: 01a907ecc8980bc4b958f8cfbe3d281f, type: 3}
+  nightAlert: {fileID: 8300000, guid: 86089cae190516746b725d2e194cb5de, type: 3}
+  uiClick: {fileID: 8300000, guid: 651ee7fcd90606c4fa5e6a968084fda3, type: 3}

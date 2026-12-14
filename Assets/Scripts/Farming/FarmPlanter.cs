@@ -15,6 +15,7 @@ public class FarmPlanter : MonoBehaviour
     [SerializeField] private float harvestDuration = 0.8f;
 
     public event Action<ItemData> Harvested;
+    public event Action Planted;
 
     private PlayerMovement movement;
     private Inventory inventory;
@@ -102,6 +103,7 @@ public class FarmPlanter : MonoBehaviour
         crop.Init(seed.Crop, gameManager, field, cell);
         field.Add(cell, crop);
         inventory.RemoveFromSelected(1);
+        Planted?.Invoke();
     }
 
     private Vector3Int GetTargetCell()

@@ -1,0 +1,82 @@
+using System.Collections;
+using UnityEngine;
+
+[RequireComponent(typeof(AudioSource))]
+public class MusicPlayer : MonoBehaviour
+{
+    [SerializeField] private GameManager gameManager;
+    [SerializeField] private GameSounds sounds;
+    [SerializeField] private float volume = 0.5f;
+    [SerializeField] private float fadeTime = 1f;
+
+    private AudioSource source;
+    private Coroutine fade;
+
+    private void Awake()
+    {
+        source = GetComponent<AudioSource>();
+        source.loop = true;
+        source.playOnAwake = false;
+    }
+
+    private void OnEnable()
+    {
+        gameManager.DayStarted += HandleDayStarted;
+        gameManager.NightStarted += HandleNightStarted;
+        gameManager.GameWon += HandleGameWon;
+        gameManager.GameLost += HandleGameLost;
+    }
+
+    private void OnDisable()
+    {
+        gameManager.DayStarted -= HandleDayStarted;
+        gameManager.NightStarted -= HandleNightStarted;
+        gameManager.GameWon -= HandleGameWon;
+        gameManager.GameLost -= HandleGameLost;
+    }
+
+    private void Start()
+    {
+        if (gameManager.State == GameManager.GameState.Menu)
+        {
+            PlayMusic(sounds.menuMusic);
+        }
+    }
+
+    private void HandleDayStarted(int day) => PlayMusic(sounds.dayMusic);
+
+    private void HandleNightStarted(int night) => PlayMusic(sounds.nightMusic);
+
+    private void HandleGameWon() => PlayJingle(sounds.victoryJingle);
+
+    private void HandleGameLost(string reason) => PlayJingle(sounds.gameOverJingle);
+
+    private void PlayMusic(AudioClip clip)
+    {
+        if (source.clip == clip && source.isPlaying) return;
+        if (fade != null) StopCoroutine(fade);
+        fade = StartCoroutine(FadeTo(clip, true));
+    }
+
+    private void PlayJingle(AudioClip clip)
+    {
+        if (fade != null) StopCoroutine(fade);
+        fade = StartCoroutine(FadeTo(clip, false));
+    }
+
+    private IEnumerator FadeTo(AudioClip clip, bool loop)
+    {
+        float start = source.volume;
+        for (float t = 0f; t < fadeTime && source.isPlaying; t += Time.unscaledDeltaTime)
+        {
+            source.volume = Mathf.Lerp(start, 0f, t / fadeTime);
+            yield return null;
+        }
+
+        source.clip = clip;
+        source.loop = loop;
+        source.volume = volume;
+        source.Play();
+        fade = null;
+    }
+}
