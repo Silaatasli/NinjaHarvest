@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,6 +13,8 @@ public class FenceRepairer : MonoBehaviour
 
     private Wallet wallet;
     private bool showingHint;
+
+    public event Action Repaired;
 
     private void Awake()
     {
@@ -44,6 +47,7 @@ public class FenceRepairer : MonoBehaviour
         if (interactAction.action.WasPressedThisFrame() && wallet.TrySpend(cost))
         {
             target.Repair();
+            Repaired?.Invoke();
         }
     }
 

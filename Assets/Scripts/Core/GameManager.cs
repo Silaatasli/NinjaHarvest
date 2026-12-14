@@ -1,9 +1,12 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public enum GameState { Day, Night, Won, Lost }
+    public enum GameState { Menu, Day, Night, Won, Lost }
+
+    public static bool SkipMenuOnLoad;
 
     [SerializeField] private float dayDuration = 60f;
     [SerializeField] private float nightDuration = 120f;
@@ -16,17 +19,46 @@ public class GameManager : MonoBehaviour
 
     public GameState State { get; private set; }
     public int CurrentDay { get; private set; }
+    public int NightsSurvived { get; private set; }
+    public int TotalNights => totalNights;
+    public bool IsPaused { get; private set; }
+    public bool IsPlaying => State == GameState.Day || State == GameState.Night;
 
     private float timer;
 
-    private void Start()
+    public void StartGame()
     {
+        Time.timeScale = 1f;
         StartDay(1);
+    }
+
+    public void SetPaused(bool paused)
+    {
+        IsPaused = paused;
+        Time.timeScale = paused ? 0f : 1f;
+    }
+
+    public void Restart()
+    {
+        SkipMenuOnLoad = true;
+        ReloadScene();
+    }
+
+    public void ReturnToMenu()
+    {
+        SkipMenuOnLoad = false;
+        ReloadScene();
+    }
+
+    private void ReloadScene()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void Update()
     {
-        if (State == GameState.Won || State == GameState.Lost)
+        if (!IsPlaying)
         {
             return;
         }
@@ -43,10 +75,12 @@ public class GameManager : MonoBehaviour
         }
         else if (CurrentDay >= totalNights)
         {
+            NightsSurvived = CurrentDay;
             Win();
         }
         else
         {
+            NightsSurvived = CurrentDay;
             StartDay(CurrentDay + 1);
         }
     }

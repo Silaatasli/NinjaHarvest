@@ -6,6 +6,7 @@ public class Wallet : MonoBehaviour
     [SerializeField] private int startingGold = 20;
 
     public int Gold { get; private set; }
+    public int TotalEarned { get; private set; }
 
     public event Action<int> Changed;
 
@@ -18,6 +19,7 @@ public class Wallet : MonoBehaviour
     public void Add(int amount)
     {
         Gold += amount;
+        TotalEarned += amount;
         Changed?.Invoke(Gold);
     }
 

@@ -15,6 +15,7 @@ public class Shop : MonoBehaviour
     public event Action Closed;
 
     public bool IsOpen { get; private set; }
+    public int ClosedFrame { get; private set; } = -1;
     public Inventory Inventory => inventory;
     public Wallet Wallet => wallet;
     public SeedItem[] Seeds => seeds;
@@ -29,7 +30,7 @@ public class Shop : MonoBehaviour
 
     private void Update()
     {
-        if (!playerInRange) return;
+        if (!playerInRange || gameManager.IsPaused) return;
 
         if (IsOpen && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -62,6 +63,7 @@ public class Shop : MonoBehaviour
     public void Close()
     {
         IsOpen = false;
+        ClosedFrame = Time.frameCount;
         Time.timeScale = 1f;
         Closed?.Invoke();
     }

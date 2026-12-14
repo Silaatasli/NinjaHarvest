@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -18,6 +19,8 @@ public class MonsterSpawner : MonoBehaviour
     [SerializeField] private Transform[] spawnPoints;
     [SerializeField] private Wave[] waves;
     [SerializeField] private float spawnInterval = 3f;
+
+    public event Action<Health> MonsterSpawned;
 
     private void OnEnable()
     {
@@ -41,6 +44,7 @@ public class MonsterSpawner : MonoBehaviour
         {
             BearAI bear = Instantiate(bearPrefab, RandomSpawnPoint(), Quaternion.identity);
             bear.Init(player, field, gameManager);
+            MonsterSpawned?.Invoke(bear.GetComponent<Health>());
             yield return new WaitForSeconds(spawnInterval);
         }
 
@@ -48,12 +52,13 @@ public class MonsterSpawner : MonoBehaviour
         {
             SpiderAI spider = Instantiate(spiderPrefab, RandomSpawnPoint(), Quaternion.identity);
             spider.Init(player, field, gameManager);
+            MonsterSpawned?.Invoke(spider.GetComponent<Health>());
             yield return new WaitForSeconds(spawnInterval);
         }
     }
 
     private Vector3 RandomSpawnPoint()
     {
-        return spawnPoints[Random.Range(0, spawnPoints.Length)].position;
+        return spawnPoints[UnityEngine.Random.Range(0, spawnPoints.Length)].position;
     }
 }
