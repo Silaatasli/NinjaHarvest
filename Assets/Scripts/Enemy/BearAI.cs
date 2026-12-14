@@ -21,6 +21,7 @@ public class BearAI : MonoBehaviour
     private Transform food;
     private Health foodHealth;
     private float eatTimer;
+    private float rethinkTimer;
 
     private Vector2 homePosition;
     private Vector2 wanderPoint;
@@ -112,6 +113,13 @@ public class BearAI : MonoBehaviour
                 break;
 
             case State.SeekFood:
+                rethinkTimer -= Time.deltaTime;
+                if (rethinkTimer <= 0f)
+                {
+                    rethinkTimer = data.RethinkInterval;
+                    FindFood();
+                }
+
                 if (food == null)
                 {
                     state = State.Wander;

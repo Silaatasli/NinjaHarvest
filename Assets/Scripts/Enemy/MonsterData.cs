@@ -16,7 +16,8 @@ public class MonsterData : ScriptableObject
     [SerializeField] private float eatRange = 0.6f;
     [SerializeField] private float eatDamage = 5f;
     [SerializeField] private float eatInterval = 1f;
-    [SerializeField] private float sunflowerAppeal = 60f;
+    [SerializeField] private float sunflowerAppeal = 40f;
+    [SerializeField] private float rethinkInterval = 1f;
 
     [Header("Wander")]
     [SerializeField] private float wanderRadius = 3f;
@@ -37,6 +38,7 @@ public class MonsterData : ScriptableObject
     public float EatDamage => eatDamage;
     public float EatInterval => eatInterval;
     public float SunflowerAppeal => sunflowerAppeal;
+    public float RethinkInterval => rethinkInterval;
     public float WanderRadius => wanderRadius;
     public float WanderInterval => wanderInterval;
     public float AttackRange => attackRange;

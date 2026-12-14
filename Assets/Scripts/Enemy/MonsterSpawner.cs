@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class MonsterSpawner : MonoBehaviour
@@ -23,11 +24,26 @@ public class MonsterSpawner : MonoBehaviour
     [SerializeField] private FarmField field;
     [SerializeField] private BearAI bearPrefab;
     [SerializeField] private SpiderAI spiderPrefab;
-    [SerializeField] private Transform[] spawnPoints;
+    [SerializeField] private PathGrid grid;
+    [SerializeField] private int edgeDepth = 3;
+    [SerializeField] private float minDistanceFromSunflower = 10f;
+    [SerializeField] private float minDistanceFromRecent = 5f;
+    [SerializeField] private int recentMemory = 4;
+
+    [SerializeField] private Transform[] fallbackSpawnPoints;
     [SerializeField] private Night[] nights;
     [SerializeField] private float spawnInterval = 1.5f;
 
     public event Action<Health> MonsterSpawned;
+
+    private readonly List<Vector2>[] edgeCells = { new List<Vector2>(), new List<Vector2>(), new List<Vector2>(), new List<Vector2>() };
+    private readonly List<int> usableSides = new List<int>();
+    private readonly Queue<Vector2> recentSpawns = new Queue<Vector2>();
+
+    private void Start()
+    {
+        FindEdgeCells();
+    }
 
     private void OnEnable()
     {
@@ -95,8 +111,70 @@ public class MonsterSpawner : MonoBehaviour
         MonsterSpawned?.Invoke(spider.GetComponent<Health>());
     }
 
+    private void FindEdgeCells()
+    {
+        Vector2 sunflower = field.Sunflower.transform.position;
+        HashSet<Vector3Int> reachable = grid.ReachableFrom(grid.WorldToCell(sunflower));
+        reachable.RemoveWhere(cell => !grid.HasGround(cell));
+
+        int minX = int.MaxValue, maxX = int.MinValue, minY = int.MaxValue, maxY = int.MinValue;
+        foreach (Vector3Int cell in reachable)
+        {
+            minX = Mathf.Min(minX, cell.x);
+            maxX = Mathf.Max(maxX, cell.x);
+            minY = Mathf.Min(minY, cell.y);
+            maxY = Mathf.Max(maxY, cell.y);
+        }
+
+        foreach (Vector3Int cell in reachable)
+        {
+            Vector2 point = grid.CellCenter(cell);
+            if (Vector2.Distance(point, sunflower) < minDistanceFromSunflower) continue;
+
+            if (cell.y > maxY - edgeDepth) edgeCells[0].Add(point);
+            if (cell.y < minY + edgeDepth) edgeCells[1].Add(point);
+            if (cell.x < minX + edgeDepth) edgeCells[2].Add(point);
+            if (cell.x > maxX - edgeDepth) edgeCells[3].Add(point);
+        }
+
+        for (int side = 0; side < edgeCells.Length; side++)
+        {
+            if (edgeCells[side].Count > 0) usableSides.Add(side);
+        }
+
+        Debug.Log($"Spawn cells  north {edgeCells[0].Count}  south {edgeCells[1].Count}  west {edgeCells[2].Count}  east {edgeCells[3].Count}");
+    }
+
     private Vector3 RandomSpawnPoint()
     {
-        return spawnPoints[UnityEngine.Random.Range(0, spawnPoints.Length)].position;
+        if (usableSides.Count == 0)
+        {
+            return fallbackSpawnPoints[UnityEngine.Random.Range(0, fallbackSpawnPoints.Length)].position;
+        }
+
+        Vector2 point = Vector2.zero;
+
+        for (int attempt = 0; attempt < 20; attempt++)
+        {
+            int side = usableSides[UnityEngine.Random.Range(0, usableSides.Count)];
+            List<Vector2> cells = edgeCells[side];
+            point = cells[UnityEngine.Random.Range(0, cells.Count)];
+
+            if (IsFarFromRecent(point)) break;
+        }
+
+        recentSpawns.Enqueue(point);
+        if (recentSpawns.Count > recentMemory) recentSpawns.Dequeue();
+        return point;
+    }
+
+    private bool IsFarFromRecent(Vector2 point)
+    {
+        foreach (Vector2 recent in recentSpawns)
+        {
+            if (Vector2.Distance(point, recent) < minDistanceFromRecent) return false;
+        }
+
+        return true;
     }
 }

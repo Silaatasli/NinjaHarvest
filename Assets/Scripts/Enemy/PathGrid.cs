@@ -65,6 +65,41 @@ public class PathGrid : MonoBehaviour
         return walkable[x, y];
     }
 
+    public BoundsInt Bounds => bounds;
+
+    public HashSet<Vector3Int> ReachableFrom(Vector3Int start)
+    {
+        HashSet<Vector3Int> visited = new HashSet<Vector3Int> { start };
+        Queue<Vector3Int> queue = new Queue<Vector3Int>();
+        queue.Enqueue(start);
+
+        while (queue.Count > 0)
+        {
+            Vector3Int cell = queue.Dequeue();
+
+            foreach (Vector3Int direction in Directions)
+            {
+                Vector3Int next = cell + direction;
+                if (visited.Contains(next) || !IsWalkable(next)) continue;
+
+                visited.Add(next);
+                queue.Enqueue(next);
+            }
+        }
+
+        return visited;
+    }
+
+    public bool HasGround(Vector3Int cell)
+    {
+        return ground.HasTile(cell);
+    }
+
+    public Vector2 CellCenter(Vector3Int cell)
+    {
+        return ground.GetCellCenterWorld(cell);
+    }
+
     public Vector3Int WorldToCell(Vector2 position)
     {
         return ground.WorldToCell(position);
