@@ -10,6 +10,7 @@ public class Shop : MonoBehaviour
     [SerializeField] private InputActionReference interactAction;
     [SerializeField] private SeedItem[] seeds;
     [SerializeField] private Fence fence;
+    [SerializeField] private PotionItem[] potions;
 
     public event Action Opened;
     public event Action Closed;
@@ -21,6 +22,7 @@ public class Shop : MonoBehaviour
     public Wallet Wallet => wallet;
     public SeedItem[] Seeds => seeds;
     public Fence Fence => fence;
+    public PotionItem[] Potions => potions;
 
     private bool playerInRange;
 
@@ -79,9 +81,14 @@ public class Shop : MonoBehaviour
         return true;
     }
 
+    public bool CanCarryMore(ItemData item)
+    {
+        return inventory.CountOf(item) < item.MaxStack;
+    }
+
     public bool Buy(ItemData item)
     {
-        if (!wallet.TrySpend(item.Price))
+        if (!CanCarryMore(item) || !wallet.TrySpend(item.Price))
         {
             PurchaseFailed?.Invoke();
             return false;

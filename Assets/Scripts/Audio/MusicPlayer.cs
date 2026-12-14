@@ -11,12 +11,20 @@ public class MusicPlayer : MonoBehaviour
 
     private AudioSource source;
     private Coroutine fade;
+    private float userVolume;
 
     private void Awake()
     {
         source = GetComponent<AudioSource>();
         source.loop = true;
         source.playOnAwake = false;
+        userVolume = AudioPrefs.Music;
+    }
+
+    public void SetVolume(float value)
+    {
+        userVolume = value;
+        if (fade == null) source.volume = volume * userVolume;
     }
 
     private void OnEnable()
@@ -75,7 +83,7 @@ public class MusicPlayer : MonoBehaviour
 
         source.clip = clip;
         source.loop = loop;
-        source.volume = volume;
+        source.volume = volume * userVolume;
         source.Play();
         fade = null;
     }

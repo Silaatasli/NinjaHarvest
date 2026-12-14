@@ -19,6 +19,16 @@ public class Inventory : MonoBehaviour
         return slots[index];
     }
 
+    public int CountOf(ItemData item)
+    {
+        int count = 0;
+        foreach (InventorySlot slot in slots)
+        {
+            if (slot.item == item) count += slot.count;
+        }
+        return count;
+    }
+
     private void Update()
     {
         for (int i = 0; i < SlotCount; i++)

@@ -15,6 +15,7 @@ public class SfxPlayer : MonoBehaviour
     [SerializeField] private Fence fence;
     [SerializeField] private Sunflower sunflower;
     [SerializeField] private MonsterSpawner spawner;
+    [SerializeField] private PotionDrinker potionDrinker;
 
     private AudioSource source;
     private int lastGold = -1;
@@ -23,6 +24,12 @@ public class SfxPlayer : MonoBehaviour
     {
         source = GetComponent<AudioSource>();
         source.playOnAwake = false;
+        source.volume = AudioPrefs.Sfx;
+    }
+
+    public void SetVolume(float value)
+    {
+        source.volume = value;
     }
 
     private void OnEnable()
@@ -38,6 +45,8 @@ public class SfxPlayer : MonoBehaviour
         fence.Upgraded += HandleUpgraded;
         spawner.MonsterSpawned += HandleMonsterSpawned;
         ButtonSound.Clicked += HandleButtonClicked;
+        potionDrinker.Drank += HandleDrank;
+        potionDrinker.Refused += HandlePurchaseFailed;
     }
 
     private void OnDisable()
@@ -53,6 +62,8 @@ public class SfxPlayer : MonoBehaviour
         fence.Upgraded -= HandleUpgraded;
         spawner.MonsterSpawned -= HandleMonsterSpawned;
         ButtonSound.Clicked -= HandleButtonClicked;
+        potionDrinker.Drank -= HandleDrank;
+        potionDrinker.Refused -= HandlePurchaseFailed;
     }
 
     private void Start()
@@ -106,6 +117,8 @@ public class SfxPlayer : MonoBehaviour
     private void HandlePurchaseFailed() => Play(sounds.denied);
 
     private void HandleUpgraded() => Play(sounds.upgrade);
+
+    private void HandleDrank() => Play(sounds.drink);
 
     private void HandleButtonClicked() => Play(sounds.uiClick, 0.6f);
 

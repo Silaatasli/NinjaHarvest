@@ -154,6 +154,14 @@ public class ShopUI : MonoBehaviour
         {
             AddRow(fence.CurrentTier.Icon, fence.CurrentTier.DisplayName + " (max)", -1, true, null);
         }
+
+        foreach (PotionItem potion in shop.Potions)
+        {
+            int owned = shop.Inventory.CountOf(potion);
+            string label = $"{potion.DisplayName} ({potion.EffectText})  {owned}/{potion.MaxStack}";
+            bool available = shop.Wallet.Gold >= potion.Price && shop.CanCarryMore(potion);
+            AddRow(potion.Icon, label, potion.Price, available, () => shop.Buy(potion));
+        }
     }
 
     private void AddRow(Sprite icon, string label, int cost, bool affordable, System.Action onClick)

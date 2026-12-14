@@ -14,6 +14,7 @@ public class GameSounds : ScriptableObject
     public AudioClip slash;
     public AudioClip roll;
     public AudioClip playerHurt;
+    public AudioClip drink;
 
     [Header("Monsters")]
     public AudioClip monsterHit;

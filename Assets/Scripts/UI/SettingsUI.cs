@@ -5,11 +5,12 @@ using UnityEngine.UI;
 
 public class SettingsUI : MonoBehaviour
 {
-    private const string VolumeKey = "MasterVolume";
-
     [SerializeField] private GameObject panel;
-    [SerializeField] private Slider volumeSlider;
+    [SerializeField] private Slider musicSlider;
+    [SerializeField] private Slider sfxSlider;
     [SerializeField] private Button backButton;
+    [SerializeField] private MusicPlayer musicPlayer;
+    [SerializeField] private SfxPlayer sfxPlayer;
 
     private GameObject returnPanel;
     private GameObject returnSelection;
@@ -17,26 +18,24 @@ public class SettingsUI : MonoBehaviour
     public bool IsOpen => panel.activeSelf;
     public int ClosedFrame { get; private set; } = -1;
 
-    private void Awake()
-    {
-        AudioListener.volume = PlayerPrefs.GetFloat(VolumeKey, 0.8f);
-    }
-
     private void OnEnable()
     {
-        volumeSlider.onValueChanged.AddListener(HandleVolumeChanged);
+        musicSlider.onValueChanged.AddListener(HandleMusicChanged);
+        sfxSlider.onValueChanged.AddListener(HandleSfxChanged);
         backButton.onClick.AddListener(Close);
     }
 
     private void OnDisable()
     {
-        volumeSlider.onValueChanged.RemoveListener(HandleVolumeChanged);
+        musicSlider.onValueChanged.RemoveListener(HandleMusicChanged);
+        sfxSlider.onValueChanged.RemoveListener(HandleSfxChanged);
         backButton.onClick.RemoveListener(Close);
     }
 
     private void Start()
     {
-        volumeSlider.SetValueWithoutNotify(AudioListener.volume);
+        musicSlider.SetValueWithoutNotify(AudioPrefs.Music);
+        sfxSlider.SetValueWithoutNotify(AudioPrefs.Sfx);
         panel.SetActive(false);
     }
 
@@ -54,7 +53,7 @@ public class SettingsUI : MonoBehaviour
         returnSelection = selectOnReturn;
         returnPanel.SetActive(false);
         panel.SetActive(true);
-        EventSystem.current.SetSelectedGameObject(volumeSlider.gameObject);
+        EventSystem.current.SetSelectedGameObject(musicSlider.gameObject);
     }
 
     private void Close()
@@ -65,9 +64,15 @@ public class SettingsUI : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(returnSelection);
     }
 
-    private void HandleVolumeChanged(float value)
+    private void HandleMusicChanged(float value)
     {
-        AudioListener.volume = value;
-        PlayerPrefs.SetFloat(VolumeKey, value);
+        AudioPrefs.Music = value;
+        musicPlayer.SetVolume(value);
+    }
+
+    private void HandleSfxChanged(float value)
+    {
+        AudioPrefs.Sfx = value;
+        sfxPlayer.SetVolume(value);
     }
 }
