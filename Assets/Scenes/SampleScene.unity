@@ -24543,7 +24543,7 @@ Tilemap:
       - {fileID: 1281349385, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: -1759178640, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: 305451973, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
-      m_AnimationSpeed: 3.6604443
+      m_AnimationSpeed: 4.28059
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 18, y: 1, z: 0}
@@ -24554,7 +24554,7 @@ Tilemap:
       - {fileID: 1281349385, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: -1759178640, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: 305451973, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
-      m_AnimationSpeed: 4.9628553
+      m_AnimationSpeed: 3.0791745
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 20, y: 1, z: 0}
@@ -24565,7 +24565,7 @@ Tilemap:
       - {fileID: 1281349385, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: -1759178640, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: 305451973, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
-      m_AnimationSpeed: 4.2790313
+      m_AnimationSpeed: 3.2429514
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 20, y: 2, z: 0}
@@ -24576,7 +24576,7 @@ Tilemap:
       - {fileID: 1281349385, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: -1759178640, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: 305451973, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
-      m_AnimationSpeed: 3.1568756
+      m_AnimationSpeed: 4.0058722
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 20, y: 3, z: 0}
@@ -24587,7 +24587,7 @@ Tilemap:
       - {fileID: 1281349385, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: -1759178640, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: 305451973, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
-      m_AnimationSpeed: 4.5776477
+      m_AnimationSpeed: 3.2022047
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 18, y: 4, z: 0}
@@ -24598,7 +24598,7 @@ Tilemap:
       - {fileID: 1281349385, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: -1759178640, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: 305451973, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
-      m_AnimationSpeed: 3.0320253
+      m_AnimationSpeed: 3.9759698
       m_AnimationTimeOffset: 0
       m_Flags: 0
   m_TileAssetArray:
@@ -45716,18 +45716,58 @@ MonoBehaviour:
   - {fileID: 2046563080}
   - {fileID: 906729070}
   - {fileID: 2093453948}
-  waves:
-  - bears: 1
-    spiders: 1
-  - bears: 1
-    spiders: 2
-  - bears: 2
-    spiders: 2
-  - bears: 2
-    spiders: 3
-  - bears: 3
-    spiders: 3
-  spawnInterval: 3
+  nights:
+  - waves:
+    - startsAt: 0
+      bears: 1
+      spiders: 0
+    - startsAt: 0.33
+      bears: 0
+      spiders: 1
+    - startsAt: 0.66
+      bears: 1
+      spiders: 1
+  - waves:
+    - startsAt: 0
+      bears: 1
+      spiders: 1
+    - startsAt: 0.33
+      bears: 1
+      spiders: 1
+    - startsAt: 0.66
+      bears: 1
+      spiders: 2
+  - waves:
+    - startsAt: 0
+      bears: 2
+      spiders: 1
+    - startsAt: 0.33
+      bears: 1
+      spiders: 2
+    - startsAt: 0.66
+      bears: 2
+      spiders: 2
+  - waves:
+    - startsAt: 0
+      bears: 2
+      spiders: 2
+    - startsAt: 0.33
+      bears: 2
+      spiders: 2
+    - startsAt: 0.66
+      bears: 3
+      spiders: 2
+  - waves:
+    - startsAt: 0
+      bears: 3
+      spiders: 2
+    - startsAt: 0.33
+      bears: 2
+      spiders: 3
+    - startsAt: 0.66
+      bears: 3
+      spiders: 3
+  spawnInterval: 1.5
 --- !u!4 &1396450512
 Transform:
   m_ObjectHideFlags: 0
