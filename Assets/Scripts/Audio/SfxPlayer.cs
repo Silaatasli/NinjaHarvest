@@ -49,6 +49,7 @@ public class SfxPlayer : MonoBehaviour
         potionDrinker.Drank += HandleDrank;
         potionDrinker.Refused += HandlePurchaseFailed;
         shurikenThrower.Thrown += HandleThrown;
+        spawner.BossSpawned += HandleBossSpawned;
         playerAttack.WeaponChanged += HandleWeaponChanged;
     }
 
@@ -68,6 +69,7 @@ public class SfxPlayer : MonoBehaviour
         potionDrinker.Drank -= HandleDrank;
         potionDrinker.Refused -= HandlePurchaseFailed;
         shurikenThrower.Thrown -= HandleThrown;
+        spawner.BossSpawned -= HandleBossSpawned;
         playerAttack.WeaponChanged -= HandleWeaponChanged;
     }
 
@@ -126,6 +128,14 @@ public class SfxPlayer : MonoBehaviour
     private void HandleDrank() => Play(sounds.drink);
 
     private void HandleThrown() => Play(sounds.throwShuriken, 0.7f);
+
+    private void HandleBossSpawned(RaccoonBossAI boss)
+    {
+        Play(sounds.bossRoar);
+        boss.Jumped += () => Play(sounds.bossJump, 0.8f);
+        boss.Landed += () => Play(sounds.bossLand);
+        boss.Enraged += () => Play(sounds.bossRoar);
+    }
 
     private void HandleWeaponChanged(WeaponData weapon) => Play(sounds.upgrade);
 

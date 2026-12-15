@@ -15,6 +15,7 @@ MonoBehaviour:
   menuMusic: {fileID: 8300000, guid: 9fba616040c4e994e96a4cea30aab871, type: 3}
   dayMusic: {fileID: 8300000, guid: de718f1ea98bd224ea53b12deebca120, type: 3}
   nightMusic: {fileID: 8300000, guid: c5fc2419d36f3624d893a81afd8da05f, type: 3}
+  bossMusic: {fileID: 8300000, guid: 1bb99702b5ae65d41afc6d8ed5994a8a, type: 3}
   victoryJingle: {fileID: 8300000, guid: 8f844352a505968419558b1829903fae, type: 3}
   gameOverJingle: {fileID: 8300000, guid: 30afbe7f9deaf2648b21feb19bcd557f, type: 3}
   slash: {fileID: 8300000, guid: 5720e1da9f4fe824c9d37cf371c1e491, type: 3}
@@ -24,6 +25,9 @@ MonoBehaviour:
   throwShuriken: {fileID: 8300000, guid: 64ad3c53d32f19d41847100e12e93db6, type: 3}
   monsterHit: {fileID: 8300000, guid: 6160ce210a340054592c7793732ba7ef, type: 3}
   monsterDeath: {fileID: 8300000, guid: f6b7ed6d87998c04bad27bf9b4ab9805, type: 3}
+  bossJump: {fileID: 8300000, guid: 403dfbb1985c37e469a35b7f59d76573, type: 3}
+  bossLand: {fileID: 8300000, guid: 8401469dc8d1e6a4f93d0d9f3adc6a8f, type: 3}
+  bossRoar: {fileID: 8300000, guid: 4508ca44a40d4764796ce4285c02bdc6, type: 3}
   harvest: {fileID: 8300000, guid: c99585dd5dee8a54a9462c7a6c30ba6e, type: 3}
   plant: {fileID: 8300000, guid: db8f00578c578b549b9d1363d2981dfd, type: 3}
   sunflowerHurt: {fileID: 8300000, guid: 862d6ae569e9e9946b8f460335742adb, type: 3}

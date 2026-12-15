@@ -34,7 +34,12 @@ public class MonsterSpawner : MonoBehaviour
     [SerializeField] private Night[] nights;
     [SerializeField] private float spawnInterval = 1.5f;
 
+    [Header("Boss")]
+    [SerializeField] private RaccoonBossAI bossPrefab;
+    [SerializeField, Range(0f, 1f)] private float bossStartsAt = 0.3f;
+
     public event Action<Health> MonsterSpawned;
+    public event Action<RaccoonBossAI> BossSpawned;
 
     private readonly List<Vector2>[] edgeCells = { new List<Vector2>(), new List<Vector2>(), new List<Vector2>(), new List<Vector2>() };
     private readonly List<int> usableSides = new List<int>();
@@ -65,6 +70,22 @@ public class MonsterSpawner : MonoBehaviour
         {
             StartCoroutine(SpawnWave(wave));
         }
+
+        if (night == gameManager.TotalNights && bossPrefab != null)
+        {
+            StartCoroutine(SpawnBoss());
+        }
+    }
+
+    private IEnumerator SpawnBoss()
+    {
+        yield return new WaitForSeconds(bossStartsAt * gameManager.NightDuration);
+
+        RaccoonBossAI boss = Instantiate(bossPrefab, RandomSpawnPoint(), Quaternion.identity);
+        boss.Init(player, field, grid);
+        gameManager.RegisterBoss(boss.Health);
+        MonsterSpawned?.Invoke(boss.Health);
+        BossSpawned?.Invoke(boss);
     }
 
     private void HandleDayStarted(int day)

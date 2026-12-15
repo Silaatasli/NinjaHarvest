@@ -11,6 +11,7 @@ public class Health : MonoBehaviour, IDamageable
     public float Current { get; private set; }
     public float Max => maxHealth;
     public bool IsDead => Current <= 0f;
+    public bool Invulnerable { get; set; }
 
     private void Awake()
     {
@@ -37,7 +38,7 @@ public class Health : MonoBehaviour, IDamageable
 
     public void TakeDamage(float damage)
     {
-        if (IsDead)
+        if (IsDead || Invulnerable)
         {
             return;
         }

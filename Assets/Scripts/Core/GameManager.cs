@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,6 +12,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float dayDuration = 60f;
     [SerializeField] private float nightDuration = 120f;
     [SerializeField] private int totalNights = 5;
+    [SerializeField] private float winDelayAfterBoss = 2f;
 
     public event Action<int> DayStarted;
     public event Action<int> NightStarted;
@@ -26,6 +28,34 @@ public class GameManager : MonoBehaviour
     public bool IsPlaying => State == GameState.Day || State == GameState.Night;
 
     private float timer;
+    private Health boss;
+
+    public bool BossAlive => boss != null && !boss.IsDead;
+
+    public void RegisterBoss(Health bossHealth)
+    {
+        boss = bossHealth;
+        boss.Died += HandleBossDied;
+    }
+
+    private void HandleBossDied()
+    {
+        if (State == GameState.Night && CurrentDay >= totalNights)
+        {
+            StartCoroutine(WinAfterDelay());
+        }
+    }
+
+    private IEnumerator WinAfterDelay()
+    {
+        yield return new WaitForSeconds(winDelayAfterBoss);
+
+        if (State == GameState.Night)
+        {
+            NightsSurvived = CurrentDay;
+            Win();
+        }
+    }
 
     public void StartGame()
     {
@@ -73,6 +103,10 @@ public class GameManager : MonoBehaviour
         if (State == GameState.Day)
         {
             StartNight();
+        }
+        else if (BossAlive)
+        {
+            return;
         }
         else if (CurrentDay >= totalNights)
         {

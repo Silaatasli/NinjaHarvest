@@ -7,6 +7,7 @@ public class GameSounds : ScriptableObject
     public AudioClip menuMusic;
     public AudioClip dayMusic;
     public AudioClip nightMusic;
+    public AudioClip bossMusic;
     public AudioClip victoryJingle;
     public AudioClip gameOverJingle;
 
@@ -20,6 +21,9 @@ public class GameSounds : ScriptableObject
     [Header("Monsters")]
     public AudioClip monsterHit;
     public AudioClip monsterDeath;
+    public AudioClip bossJump;
+    public AudioClip bossLand;
+    public AudioClip bossRoar;
 
     [Header("Farm")]
     public AudioClip harvest;

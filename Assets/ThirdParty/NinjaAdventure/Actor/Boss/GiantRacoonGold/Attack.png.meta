@@ -112,19 +112,19 @@ TextureImporter:
       name: Attack_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1
-        width: 55
-        height: 50
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 60
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8c481db598d1dbe90800000000000000
+      spriteID: a088125221f1df14e9b09a9feb4dc534
       internalID: -7008412969330441016
       vertices: []
       indices: 
@@ -134,19 +134,19 @@ TextureImporter:
       name: Attack_1
       rect:
         serializedVersion: 2
-        x: 63
+        x: 60
         y: 0
-        width: 56
-        height: 53
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 60
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 15a29dc9988924490800000000000000
+      spriteID: de82e31133fd40346b2a14ae63a70dbd
       internalID: -7763475090823894447
       vertices: []
       indices: 
@@ -156,19 +156,19 @@ TextureImporter:
       name: Attack_2
       rect:
         serializedVersion: 2
-        x: 123
+        x: 120
         y: 0
-        width: 55
-        height: 53
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 60
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ca9d35cefa2333400800000000000000
+      spriteID: 6737da4b6685b184ca50d5161a6b4991
       internalID: 302641331129538988
       vertices: []
       indices: 
@@ -178,19 +178,19 @@ TextureImporter:
       name: Attack_3
       rect:
         serializedVersion: 2
-        x: 182
-        y: 1
-        width: 55
-        height: 53
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 180
+        y: 0
+        width: 60
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4c42782d7716928a0800000000000000
+      spriteID: 5af8224843e609c458cccfe8753ba900
       internalID: -6329420634031446844
       vertices: []
       indices: 
@@ -200,7 +200,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: b85409eb58aa248428518a133cddde4c
     internalID: 0
     vertices: []
     indices: 

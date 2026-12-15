@@ -23,6 +23,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float rollDuration = 0.25f;
     [SerializeField] private float rollCooldown = 0.4f;
     [SerializeField] private float rollBufferTime = 0.15f;
+    [SerializeField] private float rollInvulnerableTime = 0.15f;
 
     public event Action RollStarted;
     public event Action<float, float> StaminaChanged;
@@ -42,10 +43,12 @@ public class PlayerMovement : MonoBehaviour
     private float lockTimer;
     private float regenTimer;
     private bool exhausted;
+    private Health health;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+        health = GetComponent<Health>();
         Stamina = maxStamina;
     }
 
@@ -93,6 +96,7 @@ public class PlayerMovement : MonoBehaviour
 
         rollTimer -= Time.deltaTime;
         cooldownTimer -= Time.deltaTime;
+        if (health != null) health.Invulnerable = rollTimer > rollDuration - rollInvulnerableTime;
         bufferTimer -= Time.deltaTime;
 
         if (bufferTimer > 0f && !IsRolling && cooldownTimer <= 0f)

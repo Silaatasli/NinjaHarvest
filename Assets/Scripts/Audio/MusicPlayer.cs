@@ -6,6 +6,7 @@ public class MusicPlayer : MonoBehaviour
 {
     [SerializeField] private GameManager gameManager;
     [SerializeField] private GameSounds sounds;
+    [SerializeField] private MonsterSpawner spawner;
     [SerializeField] private float volume = 0.5f;
     [SerializeField] private float fadeTime = 1f;
 
@@ -33,6 +34,7 @@ public class MusicPlayer : MonoBehaviour
         gameManager.NightStarted += HandleNightStarted;
         gameManager.GameWon += HandleGameWon;
         gameManager.GameLost += HandleGameLost;
+        spawner.BossSpawned += HandleBossSpawned;
     }
 
     private void OnDisable()
@@ -41,6 +43,7 @@ public class MusicPlayer : MonoBehaviour
         gameManager.NightStarted -= HandleNightStarted;
         gameManager.GameWon -= HandleGameWon;
         gameManager.GameLost -= HandleGameLost;
+        spawner.BossSpawned -= HandleBossSpawned;
     }
 
     private void Start()
@@ -56,6 +59,17 @@ public class MusicPlayer : MonoBehaviour
     private void HandleNightStarted(int night) => PlayMusic(sounds.nightMusic);
 
     private void HandleGameWon() => PlayJingle(sounds.victoryJingle);
+
+    private void HandleBossSpawned(RaccoonBossAI boss)
+    {
+        PlayMusic(sounds.bossMusic);
+        boss.Health.Died += HandleBossDied;
+    }
+
+    private void HandleBossDied()
+    {
+        if (gameManager.State == GameManager.GameState.Night) PlayMusic(sounds.nightMusic);
+    }
 
     private void HandleGameLost(string reason) => PlayJingle(sounds.gameOverJingle);
 

@@ -106,19 +106,19 @@ TextureImporter:
       name: Charge_0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 4
-        width: 55
-        height: 54
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 60
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7066ee3a80341c160800000000000000
+      spriteID: 0134c483ac981d94ea94a2087582b3fa
       internalID: 7043984996573275655
       vertices: []
       indices: 
@@ -128,19 +128,19 @@ TextureImporter:
       name: Charge_1
       rect:
         serializedVersion: 2
-        x: 62
-        y: 4
-        width: 57
-        height: 54
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 60
+        y: 0
+        width: 60
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e8acb74860aa228f0800000000000000
+      spriteID: 243baea2e2229144b9b24cd545bf84eb
       internalID: -566703658126030194
       vertices: []
       indices: 
@@ -150,7 +150,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 1e5c1a748af995f42994bd31969e670f
     internalID: 0
     vertices: []
     indices: 

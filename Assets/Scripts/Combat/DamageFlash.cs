@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-[RequireComponent(typeof(Health), typeof(SpriteRenderer))]
+[RequireComponent(typeof(Health))]
 public class DamageFlash : MonoBehaviour
 {
     [SerializeField] private Color flashColor = Color.red;
@@ -14,7 +14,7 @@ public class DamageFlash : MonoBehaviour
     private void Awake()
     {
         health = GetComponent<Health>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         normalColor = spriteRenderer.color;
     }
 

@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -7,6 +8,8 @@ public class GameOverUI : MonoBehaviour
 {
     [SerializeField] private GameManager gameManager;
     [SerializeField] private GameStats stats;
+    [SerializeField] private VictoryCinematic victoryCinematic;
+    [SerializeField] private float fadeTime = 1f;
     [SerializeField] private GameObject panel;
     [SerializeField] private GameObject mainPanel;
     [SerializeField] private GameObject summaryPanel;
@@ -20,7 +23,7 @@ public class GameOverUI : MonoBehaviour
 
     private void OnEnable()
     {
-        gameManager.GameWon += HandleWon;
+        victoryCinematic.Finished += HandleWon;
         gameManager.GameLost += HandleLost;
         summaryButton.onClick.AddListener(ShowSummary);
         backButton.onClick.AddListener(HideSummary);
@@ -30,7 +33,7 @@ public class GameOverUI : MonoBehaviour
 
     private void OnDisable()
     {
-        gameManager.GameWon -= HandleWon;
+        victoryCinematic.Finished -= HandleWon;
         gameManager.GameLost -= HandleLost;
         summaryButton.onClick.RemoveListener(ShowSummary);
         backButton.onClick.RemoveListener(HideSummary);
@@ -60,6 +63,23 @@ public class GameOverUI : MonoBehaviour
         reasonText.text = reason;
         panel.SetActive(true);
         HideSummary();
+        StartCoroutine(FadeIn());
+    }
+
+    private IEnumerator FadeIn()
+    {
+        CanvasGroup group = panel.GetComponent<CanvasGroup>();
+        if (group == null) group = panel.AddComponent<CanvasGroup>();
+
+        group.interactable = false;
+        for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / fadeTime)
+        {
+            group.alpha = t;
+            yield return null;
+        }
+
+        group.alpha = 1f;
+        group.interactable = true;
     }
 
     private void ShowSummary()
