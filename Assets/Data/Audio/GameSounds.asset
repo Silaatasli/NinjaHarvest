@@ -21,6 +21,7 @@ MonoBehaviour:
   roll: {fileID: 8300000, guid: 9463babcf6767984784fce78609b8946, type: 3}
   playerHurt: {fileID: 8300000, guid: 74acf7355766e8d41bdafaab150668ce, type: 3}
   drink: {fileID: 8300000, guid: 37c00260e93d97747bee5fd5d8c13944, type: 3}
+  throwShuriken: {fileID: 8300000, guid: 64ad3c53d32f19d41847100e12e93db6, type: 3}
   monsterHit: {fileID: 8300000, guid: 6160ce210a340054592c7793732ba7ef, type: 3}
   monsterDeath: {fileID: 8300000, guid: f6b7ed6d87998c04bad27bf9b4ab9805, type: 3}
   harvest: {fileID: 8300000, guid: c99585dd5dee8a54a9462c7a6c30ba6e, type: 3}

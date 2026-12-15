@@ -110,7 +110,7 @@ public class ShopUI : MonoBehaviour
         {
             case Tab.Sell: ShowSell(); break;
             case Tab.Seeds: ShowSeeds(); break;
-            case Tab.Weapons: emptyText.text = "Coming soon"; break;
+            case Tab.Weapons: ShowWeapons(); break;
             case Tab.Upgrades: ShowUpgrades(); break;
         }
     }
@@ -139,6 +139,31 @@ public class ShopUI : MonoBehaviour
         {
             AddRow(seed.Icon, seed.DisplayName, seed.Price, shop.Wallet.Gold >= seed.Price, () => shop.Buy(seed));
         }
+    }
+
+    private void ShowWeapons()
+    {
+        foreach (WeaponData weapon in shop.Weapons)
+        {
+            if (weapon == shop.EquippedWeapon)
+            {
+                AddRow(weapon.Icon, weapon.DisplayName + " (equipped)", -1, true, null);
+            }
+            else if (shop.IsOwned(weapon))
+            {
+                continue;
+            }
+            else
+            {
+                string label = $"{weapon.DisplayName} ({weapon.Damage:0} dmg)";
+                AddRow(weapon.Icon, label, weapon.Price, shop.Wallet.Gold >= weapon.Price, () => shop.BuyWeapon(weapon));
+            }
+        }
+
+        ShurikenThrower shurikens = shop.Shurikens;
+        string packLabel = $"Shuriken x{shop.ShurikenPackSize}  {shurikens.Ammo}/{shurikens.MaxAmmo}";
+        bool canBuy = shop.Wallet.Gold >= shop.ShurikenPackPrice && shurikens.Ammo < shurikens.MaxAmmo;
+        AddRow(shurikens.Icon, packLabel, shop.ShurikenPackPrice, canBuy, () => shop.BuyShurikens());
     }
 
     private void ShowUpgrades()

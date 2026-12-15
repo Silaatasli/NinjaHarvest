@@ -7,13 +7,13 @@ using UnityEngine.InputSystem;
 public class PlayerAttack : MonoBehaviour
 {
     [SerializeField] private InputActionReference attackAction;
-    [SerializeField] private float damage = 10f;
-    [SerializeField] private float range = 0.6f;
-    [SerializeField] private float radius = 0.5f;
-    [SerializeField] private float cooldown = 0.35f;
+    [SerializeField] private WeaponData weapon;
     [SerializeField] private LayerMask targetLayers;
 
     public event Action AttackStarted;
+    public event Action<WeaponData> WeaponChanged;
+
+    public WeaponData Weapon => weapon;
 
     private PlayerMovement movement;
     private float cooldownTimer;
@@ -43,19 +43,25 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
+    public void Equip(WeaponData newWeapon)
+    {
+        weapon = newWeapon;
+        WeaponChanged?.Invoke(weapon);
+    }
+
     private void Attack()
     {
-        cooldownTimer = cooldown;
+        cooldownTimer = weapon.Cooldown;
         AttackStarted?.Invoke();
 
-        Vector2 center = (Vector2)transform.position + movement.Facing * range;
-        Collider2D[] hits = Physics2D.OverlapCircleAll(center, radius, targetLayers);
+        Vector2 center = (Vector2)transform.position + movement.Facing * weapon.Range;
+        Collider2D[] hits = Physics2D.OverlapCircleAll(center, weapon.Radius, targetLayers);
 
         foreach (Collider2D hit in hits)
         {
             if (hit.TryGetComponent(out IDamageable target))
             {
-                target.TakeDamage(damage);
+                target.TakeDamage(weapon.Damage);
             }
         }
     }
@@ -67,8 +73,10 @@ public class PlayerAttack : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
+        if (weapon == null) return;
+
         Vector2 direction = movement != null ? movement.Facing : Vector2.down;
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere((Vector2)transform.position + direction * range, radius);
+        Gizmos.DrawWireSphere((Vector2)transform.position + direction * weapon.Range, weapon.Radius);
     }
 }

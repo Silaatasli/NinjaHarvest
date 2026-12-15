@@ -12,6 +12,13 @@ public class Shop : MonoBehaviour
     [SerializeField] private Fence fence;
     [SerializeField] private PotionItem[] potions;
 
+    [Header("Weapons")]
+    [SerializeField] private PlayerAttack playerAttack;
+    [SerializeField] private WeaponData[] weapons;
+    [SerializeField] private ShurikenThrower shurikenThrower;
+    [SerializeField] private int shurikenPackSize = 5;
+    [SerializeField] private int shurikenPackPrice = 10;
+
     public event Action Opened;
     public event Action Closed;
     public event Action PurchaseFailed;
@@ -23,6 +30,11 @@ public class Shop : MonoBehaviour
     public SeedItem[] Seeds => seeds;
     public Fence Fence => fence;
     public PotionItem[] Potions => potions;
+    public WeaponData[] Weapons => weapons;
+    public WeaponData EquippedWeapon => playerAttack.Weapon;
+    public ShurikenThrower Shurikens => shurikenThrower;
+    public int ShurikenPackSize => shurikenPackSize;
+    public int ShurikenPackPrice => shurikenPackPrice;
 
     private bool playerInRange;
 
@@ -100,6 +112,36 @@ public class Shop : MonoBehaviour
             return false;
         }
 
+        return true;
+    }
+
+    public bool IsOwned(WeaponData weapon)
+    {
+        return Array.IndexOf(weapons, weapon) <= Array.IndexOf(weapons, playerAttack.Weapon);
+    }
+
+    public bool BuyWeapon(WeaponData weapon)
+    {
+        if (IsOwned(weapon)) return false;
+        if (!wallet.TrySpend(weapon.Price))
+        {
+            PurchaseFailed?.Invoke();
+            return false;
+        }
+
+        playerAttack.Equip(weapon);
+        return true;
+    }
+
+    public bool BuyShurikens()
+    {
+        if (shurikenThrower.Ammo >= shurikenThrower.MaxAmmo || !wallet.TrySpend(shurikenPackPrice))
+        {
+            PurchaseFailed?.Invoke();
+            return false;
+        }
+
+        shurikenThrower.AddAmmo(shurikenPackSize);
         return true;
     }
 

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 244aa6e13d342a04ba336f46966c23a6, type: 3}
+  m_Name: Katana
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  displayName: Katana
+  icon: {fileID: -6251451809504726511, guid: 1cdb119c9a687fb4aad0663a9909b520, type: 3}
+  handSprite: {fileID: 7479996665371201687, guid: 8a2bf2bb4a240194e9368fb9cb2f8342, type: 3}
+  price: 60
+  damage: 15
+  range: 0.7
+  radius: 0.55
+  cooldown: 0.3
