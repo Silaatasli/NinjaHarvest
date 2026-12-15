@@ -24,6 +24,7 @@ public class GameManager : MonoBehaviour
     public int NightsSurvived { get; private set; }
     public int TotalNights => totalNights;
     public float NightDuration => nightDuration;
+    public float TimeLeft => timer;
     public bool IsPaused { get; private set; }
     public bool IsPlaying => State == GameState.Day || State == GameState.Night;
 
