@@ -10,9 +10,13 @@ public class Wallet : MonoBehaviour
 
     public event Action<int> Changed;
 
-    private void Start()
+    private void Awake()
     {
         Gold = startingGold;
+    }
+
+    private void Start()
+    {
         Changed?.Invoke(Gold);
     }
 

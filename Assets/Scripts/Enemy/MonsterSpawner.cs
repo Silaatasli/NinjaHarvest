@@ -33,6 +33,8 @@ public class MonsterSpawner : MonoBehaviour
     [SerializeField] private Transform[] fallbackSpawnPoints;
     [SerializeField] private Night[] nights;
     [SerializeField] private float spawnInterval = 1.5f;
+    [SerializeField] private int burstSize = 2;
+    [SerializeField, Range(0f, 1f)] private float lastWaveEndsAt = 0.95f;
 
     [Header("Boss")]
     [SerializeField] private RaccoonBossAI bossPrefab;
@@ -66,9 +68,11 @@ public class MonsterSpawner : MonoBehaviour
     {
         int index = Mathf.Clamp(night - 1, 0, nights.Length - 1);
 
-        foreach (Wave wave in nights[index].waves)
+        Wave[] waves = nights[index].waves;
+        for (int i = 0; i < waves.Length; i++)
         {
-            StartCoroutine(SpawnWave(wave));
+            float endsAt = i + 1 < waves.Length ? waves[i + 1].startsAt : lastWaveEndsAt;
+            StartCoroutine(SpawnWave(waves[i], endsAt));
         }
 
         if (night == gameManager.TotalNights && bossPrefab != null)
@@ -93,28 +97,35 @@ public class MonsterSpawner : MonoBehaviour
         StopAllCoroutines();
     }
 
-    private IEnumerator SpawnWave(Wave wave)
+    // A wave opens with a small burst, then the rest of its monsters arrive evenly
+    // until the next wave starts, so the night never goes quiet.
+    private IEnumerator SpawnWave(Wave wave, float endsAt)
     {
         yield return new WaitForSeconds(wave.startsAt * gameManager.NightDuration);
 
         int bears = wave.bears;
         int spiders = wave.spiders;
+        int total = bears + spiders;
+        int burst = Mathf.Min(burstSize, total);
+        float window = (endsAt - wave.startsAt) * gameManager.NightDuration;
+        float spreadInterval = total > burst ? Mathf.Max(spawnInterval, (window - burst * spawnInterval) / (total - burst)) : spawnInterval;
+        bool bearNext = true;
 
-        while (bears > 0 || spiders > 0)
+        for (int spawned = 0; spawned < total; spawned++)
         {
-            if (bears > 0)
+            if ((bearNext && bears > 0) || spiders == 0)
             {
                 SpawnBear();
                 bears--;
-                yield return new WaitForSeconds(spawnInterval);
             }
-
-            if (spiders > 0)
+            else
             {
                 SpawnSpider();
                 spiders--;
-                yield return new WaitForSeconds(spawnInterval);
             }
+
+            bearNext = !bearNext;
+            yield return new WaitForSeconds(spawned + 1 < burst ? spawnInterval : spreadInterval);
         }
     }
 

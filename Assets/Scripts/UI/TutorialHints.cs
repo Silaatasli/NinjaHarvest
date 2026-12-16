@@ -23,8 +23,6 @@ public class TutorialHints : MonoBehaviour
     [SerializeField] private FarmField field;
     [SerializeField] private FarmPlanter planter;
     [SerializeField] private Shop shop;
-    [SerializeField] private Fence fence;
-    [SerializeField] private FenceRepairer repairer;
     [SerializeField] private PotionDrinker potionDrinker;
     [SerializeField] private Inventory inventory;
     [SerializeField] private Health playerHealth;
@@ -42,7 +40,7 @@ public class TutorialHints : MonoBehaviour
     private readonly List<Step> steps = new List<Step>();
     private Step current;
     private Transform boss;
-    private bool planted, shopOpened, repaired, drank;
+    private bool planted, shopOpened, drank;
 
     private void Awake()
     {
@@ -60,7 +58,7 @@ public class TutorialHints : MonoBehaviour
             urgent = true,
             timeout = 8f,
             arrowHeight = 2.2f,
-            isReady = () => IsDay && gameManager.TimeLeft < 10f,
+            isReady = () => IsDay && gameManager.CurrentDay == 1 && gameManager.TimeLeft < 10f,
             isDone = () => false,
             target = () => field.Sunflower.transform
         });
@@ -78,17 +76,9 @@ public class TutorialHints : MonoBehaviour
             urgent = true,
             timeout = 8f,
             arrowHeight = 2.2f,
-            isReady = () => gameManager.State == GameManager.GameState.Night,
+            isReady = () => gameManager.State == GameManager.GameState.Night && gameManager.CurrentDay == 1,
             isDone = () => false,
             target = () => field.Sunflower.transform
-        });
-        steps.Add(new Step
-        {
-            text = "A fence is damaged. Stand next to it and press E to repair",
-            arrowHeight = 1.3f,
-            isReady = () => IsDay && FindDamagedFence() != null,
-            isDone = () => repaired,
-            target = FindDamagedFence
         });
         steps.Add(new Step
         {
@@ -118,7 +108,6 @@ public class TutorialHints : MonoBehaviour
     {
         planter.Planted += HandlePlanted;
         shop.Opened += HandleShopOpened;
-        repairer.Repaired += HandleRepaired;
         potionDrinker.Drank += HandleDrank;
         spawner.BossSpawned += HandleBossSpawned;
     }
@@ -127,7 +116,6 @@ public class TutorialHints : MonoBehaviour
     {
         planter.Planted -= HandlePlanted;
         shop.Opened -= HandleShopOpened;
-        repairer.Repaired -= HandleRepaired;
         potionDrinker.Drank -= HandleDrank;
         spawner.BossSpawned -= HandleBossSpawned;
     }
@@ -190,15 +178,6 @@ public class TutorialHints : MonoBehaviour
         arrow.transform.position = target.position + Vector3.up * (current.arrowHeight + bob);
     }
 
-    private Transform FindDamagedFence()
-    {
-        foreach (FenceSegment segment in fence.Segments)
-        {
-            if (segment.NeedsRepair) return segment.transform;
-        }
-        return null;
-    }
-
     private bool HasPotion()
     {
         for (int i = 0; i < Inventory.SlotCount; i++)
@@ -210,7 +189,6 @@ public class TutorialHints : MonoBehaviour
 
     private void HandlePlanted() => planted = true;
     private void HandleShopOpened() => shopOpened = true;
-    private void HandleRepaired() => repaired = true;
     private void HandleDrank() => drank = true;
     private void HandleBossSpawned(RaccoonBossAI raccoon) => boss = raccoon.transform;
 }

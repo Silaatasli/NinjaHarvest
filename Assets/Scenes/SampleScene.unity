@@ -26695,7 +26695,7 @@ Tilemap:
       - {fileID: 1281349385, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: -1759178640, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: 305451973, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
-      m_AnimationSpeed: 4.26595
+      m_AnimationSpeed: 4.8052883
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 18, y: 1, z: 0}
@@ -26706,7 +26706,7 @@ Tilemap:
       - {fileID: 1281349385, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: -1759178640, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: 305451973, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
-      m_AnimationSpeed: 3.4147496
+      m_AnimationSpeed: 3.397066
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 20, y: 1, z: 0}
@@ -26717,7 +26717,7 @@ Tilemap:
       - {fileID: 1281349385, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: -1759178640, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: 305451973, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
-      m_AnimationSpeed: 4.0315294
+      m_AnimationSpeed: 3.5387325
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 20, y: 2, z: 0}
@@ -26728,7 +26728,7 @@ Tilemap:
       - {fileID: 1281349385, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: -1759178640, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: 305451973, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
-      m_AnimationSpeed: 4.401061
+      m_AnimationSpeed: 4.6491804
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 20, y: 3, z: 0}
@@ -26739,7 +26739,7 @@ Tilemap:
       - {fileID: 1281349385, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: -1759178640, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: 305451973, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
-      m_AnimationSpeed: 4.0304265
+      m_AnimationSpeed: 3.8751106
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 18, y: 4, z: 0}
@@ -26750,7 +26750,7 @@ Tilemap:
       - {fileID: 1281349385, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: -1759178640, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
       - {fileID: 305451973, guid: c4c1eab499023374e8a616e6b7491fbf, type: 3}
-      m_AnimationSpeed: 4.2678013
+      m_AnimationSpeed: 4.5299034
       m_AnimationTimeOffset: 0
       m_Flags: 0
   m_TileAssetArray:
@@ -48482,7 +48482,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5725650e3e82f814d8c8f75857419920, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Wallet
-  startingGold: 20
+  startingGold: 50
 --- !u!114 &1395084868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48666,54 +48666,71 @@ MonoBehaviour:
   - waves:
     - startsAt: 0
       bears: 1
+      spiders: 1
+    - startsAt: 0.25
+      bears: 1
+      spiders: 1
+    - startsAt: 0.5
+      bears: 1
       spiders: 0
-    - startsAt: 0.33
+    - startsAt: 0.75
       bears: 0
       spiders: 1
-    - startsAt: 0.66
-      bears: 1
-      spiders: 1
-  - waves:
-    - startsAt: 0
-      bears: 1
-      spiders: 1
-    - startsAt: 0.33
-      bears: 1
-      spiders: 1
-    - startsAt: 0.66
-      bears: 1
-      spiders: 2
   - waves:
     - startsAt: 0
       bears: 2
       spiders: 1
-    - startsAt: 0.33
+    - startsAt: 0.25
       bears: 1
       spiders: 2
-    - startsAt: 0.66
-      bears: 2
-      spiders: 2
+    - startsAt: 0.5
+      bears: 1
+      spiders: 1
+    - startsAt: 0.75
+      bears: 1
+      spiders: 1
   - waves:
     - startsAt: 0
       bears: 2
       spiders: 2
-    - startsAt: 0.33
+    - startsAt: 0.25
       bears: 2
       spiders: 2
-    - startsAt: 0.66
-      bears: 3
+    - startsAt: 0.5
+      bears: 2
+      spiders: 1
+    - startsAt: 0.75
+      bears: 1
       spiders: 2
   - waves:
     - startsAt: 0
       bears: 3
       spiders: 2
-    - startsAt: 0.33
+    - startsAt: 0.25
       bears: 2
       spiders: 3
-    - startsAt: 0.66
+    - startsAt: 0.5
+      bears: 2
+      spiders: 2
+    - startsAt: 0.75
+      bears: 2
+      spiders: 2
+  - waves:
+    - startsAt: 0
       bears: 3
+      spiders: 3
+    - startsAt: 0.25
+      bears: 3
+      spiders: 2
+    - startsAt: 0.5
+      bears: 3
+      spiders: 3
+    - startsAt: 0.75
+      bears: 2
       spiders: 3
   spawnInterval: 1.5
+  burstSize: 2
+  lastWaveEndsAt: 0.95
   bossPrefab: {fileID: 1144152800427536513, guid: bf58f0f0c14c56146bb1278f0dd8857d, type: 3}
   bossStartsAt: 0.3
 --- !u!4 &1396450512
@@ -53743,8 +53760,6 @@ MonoBehaviour:
   field: {fileID: 131331558}
   planter: {fileID: 1395084864}
   shop: {fileID: 508929643}
-  fence: {fileID: 1987097233}
-  repairer: {fileID: 1395084868}
   potionDrinker: {fileID: 1395084870}
   inventory: {fileID: 1395084865}
   playerHealth: {fileID: 1395084862}

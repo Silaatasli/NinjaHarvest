@@ -11,6 +11,7 @@ public class GoldLabel : MonoBehaviour
     private void OnEnable()
     {
         wallet.Changed += HandleChanged;
+        HandleChanged(wallet.Gold);
     }
 
     private void OnDisable()
