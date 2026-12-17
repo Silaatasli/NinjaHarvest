@@ -24,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float rollCooldown = 0.4f;
     [SerializeField] private float rollBufferTime = 0.15f;
     [SerializeField] private float rollInvulnerableTime = 0.15f;
+    [SerializeField] private float rollStaminaCost = 20f;
 
     public event Action RollStarted;
     public event Action<float, float> StaminaChanged;
@@ -99,7 +100,7 @@ public class PlayerMovement : MonoBehaviour
         if (health != null) health.Invulnerable = rollTimer > rollDuration - rollInvulnerableTime;
         bufferTimer -= Time.deltaTime;
 
-        if (bufferTimer > 0f && !IsRolling && cooldownTimer <= 0f)
+        if (bufferTimer > 0f && !IsRolling && cooldownTimer <= 0f && Stamina >= rollStaminaCost)
         {
             StartRoll();
         }
@@ -149,6 +150,11 @@ public class PlayerMovement : MonoBehaviour
         rollTimer = rollDuration;
         cooldownTimer = rollDuration + rollCooldown;
         bufferTimer = 0f;
+
+        Stamina -= rollStaminaCost;
+        regenTimer = regenDelay;
+        StaminaChanged?.Invoke(Stamina, maxStamina);
+
         RollStarted?.Invoke();
     }
 

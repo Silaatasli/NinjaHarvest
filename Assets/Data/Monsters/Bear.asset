@@ -24,8 +24,8 @@ MonoBehaviour:
   wanderRadius: 3
   wanderInterval: 3
   attackRange: 1.1
-  attackDamage: 8
-  attackCooldown: 1.5
+  attackDamage: 10
+  attackCooldown: 1
   attackEffect: {fileID: 3928844118660469468, guid: c2d590001abf7404a9c2ec34625a4e57, type: 3}
   lungeSpeed: 6
   lungeDuration: 0.08

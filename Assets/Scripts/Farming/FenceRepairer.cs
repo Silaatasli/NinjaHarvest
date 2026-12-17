@@ -11,6 +11,12 @@ public class FenceRepairer : MonoBehaviour
     [SerializeField] private InteractHint hint;
     [SerializeField] private float reach = 1.3f;
 
+    [Header("Key prompt")]
+    [SerializeField] private SpriteRenderer keyPrompt;
+    [SerializeField] private float promptHeight = 0.9f;
+    [SerializeField] private float bobHeight = 0.1f;
+    [SerializeField] private float bobSpeed = 5f;
+
     private Wallet wallet;
     private bool showingHint;
 
@@ -29,6 +35,8 @@ public class FenceRepairer : MonoBehaviour
             target = FindNearestDamaged();
         }
 
+        keyPrompt.enabled = target != null;
+
         if (target == null)
         {
             if (showingHint)
@@ -43,6 +51,11 @@ public class FenceRepairer : MonoBehaviour
         bool canAfford = wallet.Gold >= cost;
         hint.Show(canAfford ? $"[E] Repair fence ({cost} gold)" : $"Need {cost} gold to repair", !canAfford);
         showingHint = true;
+
+        // The [E] key floats over the damaged fence so the player links the key to that fence.
+        float bob = Mathf.Sin(Time.time * bobSpeed) * bobHeight;
+        keyPrompt.transform.position = target.transform.position + Vector3.up * (promptHeight + bob);
+        keyPrompt.color = canAfford ? Color.white : new Color(1f, 1f, 1f, 0.45f);
 
         if (interactAction.action.WasPressedThisFrame() && wallet.TrySpend(cost))
         {

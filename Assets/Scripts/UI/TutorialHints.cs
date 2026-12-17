@@ -36,14 +36,18 @@ public class TutorialHints : MonoBehaviour
     [SerializeField] private float fadeSpeed = 4f;
     [SerializeField] private float bobHeight = 0.2f;
     [SerializeField] private float bobSpeed = 4f;
+    [SerializeField] private float edgeMargin = 0.08f;
 
     private readonly List<Step> steps = new List<Step>();
     private Step current;
     private Transform boss;
+    private Camera cam;
     private bool planted, shopOpened, drank;
 
     private void Awake()
     {
+        cam = Camera.main;
+
         steps.Add(new Step
         {
             text = "Pick seeds with 1-8, then press E on the farmland to plant",
@@ -175,7 +179,29 @@ public class TutorialHints : MonoBehaviour
         if (target == null) return;
 
         float bob = Mathf.Sin(Time.unscaledTime * bobSpeed) * bobHeight;
-        arrow.transform.position = target.position + Vector3.up * (current.arrowHeight + bob);
+        Vector3 above = target.position + Vector3.up * current.arrowHeight;
+
+        // Target on screen: hover above it. Off screen: sit on the screen edge and point at it.
+        Vector3 viewport = cam.WorldToViewportPoint(above);
+        bool onScreen = viewport.x > edgeMargin && viewport.x < 1f - edgeMargin
+                     && viewport.y > edgeMargin && viewport.y < 1f - edgeMargin;
+
+        if (onScreen)
+        {
+            arrow.transform.rotation = Quaternion.identity;
+            arrow.transform.position = above + Vector3.up * bob;
+            return;
+        }
+
+        viewport.x = Mathf.Clamp(viewport.x, edgeMargin, 1f - edgeMargin);
+        viewport.y = Mathf.Clamp(viewport.y, edgeMargin, 1f - edgeMargin);
+        Vector3 edge = cam.ViewportToWorldPoint(viewport);
+        edge.z = above.z;
+
+        Vector2 toTarget = (above - edge).normalized;
+        float angle = Mathf.Atan2(toTarget.y, toTarget.x) * Mathf.Rad2Deg + 90f;
+        arrow.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        arrow.transform.position = edge + (Vector3)toTarget * bob;
     }
 
     private bool HasPotion()
