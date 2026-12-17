@@ -137,7 +137,9 @@ public class ShopUI : MonoBehaviour
     {
         foreach (SeedItem seed in shop.Seeds)
         {
-            AddRow(seed.Icon, seed.DisplayName, seed.Price, shop.Wallet.Gold >= seed.Price, () => shop.Buy(seed));
+            int days = seed.Crop.DaysToGrow;
+            string label = $"{seed.DisplayName} ({days} {(days == 1 ? "day" : "days")})";
+            AddRow(seed.Icon, label, seed.Price, shop.Wallet.Gold >= seed.Price, () => shop.Buy(seed));
         }
     }
 

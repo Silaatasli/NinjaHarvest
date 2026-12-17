@@ -221,7 +221,7 @@ public class BearAI : MonoBehaviour
 
         foreach (CropPlant crop in field.Crops)
         {
-            float score = Score(crop.Value, crop.transform.position);
+            float score = Score(crop.Appeal, crop.transform.position);
             if (score > bestScore)
             {
                 bestScore = score;

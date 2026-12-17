@@ -17,11 +17,37 @@ public class CropPlant : MonoBehaviour
     public bool IsDamaged => HealthRatio < 0.5f;
     public ProduceItem HarvestItem => IsDamaged ? data.DamagedProduce : data.Produce;
     public int Value => Mathf.RoundToInt(data.Produce.Price * HealthRatio * (stage + 1) / (data.DaysToGrow + 1));
+    // How tempting the crop is to a hungry bear: the full sell price at any growth stage.
+    public float Appeal => data.Produce.Price * HealthRatio;
+
+    [SerializeField] private Color damagedTint = new Color(0.75f, 0.6f, 0.4f);
+
+    private DamageFlash flash;
 
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         health = GetComponent<Health>();
+        flash = GetComponent<DamageFlash>();
+    }
+
+    private void OnEnable()
+    {
+        health.Changed += HandleHealthChanged;
+    }
+
+    private void OnDisable()
+    {
+        health.Changed -= HandleHealthChanged;
+    }
+
+    // A badly bitten crop turns pale, so the player can see it will sell as damaged.
+    private void HandleHealthChanged(float current, float max)
+    {
+        if (!IsDamaged) return;
+
+        if (flash != null) flash.SetBaseColor(damagedTint);
+        else spriteRenderer.color = damagedTint;
     }
 
     public void Init(CropData cropData, GameManager manager, FarmField farmField, Vector3Int cell)

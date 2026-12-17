@@ -28,6 +28,17 @@ public class DamageFlash : MonoBehaviour
         health.Changed -= HandleChanged;
     }
 
+    // Changes the colour the sprite returns to after a flash (e.g. a damaged crop turns pale).
+    public void SetBaseColor(Color color)
+    {
+        bool flashing = spriteRenderer.color != normalColor;
+        normalColor = color;
+        if (!flashing)
+        {
+            spriteRenderer.color = color;
+        }
+    }
+
     private void HandleChanged(float current, float max)
     {
         Debug.Log($"{name} health: {current}/{max}");

@@ -64,6 +64,15 @@ public class GameManager : MonoBehaviour
         StartDay(1);
     }
 
+    // Ends the current day or night right away (used by the test shortcuts).
+    public void SkipPhase()
+    {
+        if (IsPlaying)
+        {
+            timer = 0f;
+        }
+    }
+
     public void SetPaused(bool paused)
     {
         IsPaused = paused;
